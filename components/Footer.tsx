@@ -24,6 +24,9 @@ const Footer: React.FC = () => {
     { label: 'Milestone Celebrations', to: '/services/decoration' },
     { label: 'Heritage Tours', to: '/services/tour-management' },
     { label: 'All Services', to: '/services' },
+    { label: 'Wedding Decorator Hull', to: '/wedding-decorator-hull' },
+    { label: 'Ghanaian Weddings UK', to: '/ghanaian-wedding-planner-uk' },
+    { label: 'Event Decorator Accra', to: '/event-decorator-accra' },
   ];
 
   const companyLinks = [

@@ -2,6 +2,7 @@
 // in the browser and by scripts/prerender.mjs at build time.
 import { BLOG_POSTS, PORTFOLIO, SERVICES, getBlogPostBySlug } from './constants';
 import { breadcrumbs, type SEOProps } from './seo';
+import { LOCATION_PAGES } from './locations';
 
 export const NOT_FOUND: SEOProps = {
     title: 'Page Not Found',
@@ -123,6 +124,14 @@ const serviceDetailMeta = (id: string): SEOProps => {
     ] : undefined,
   };
 };
+
+STATIC_PAGES.push(...LOCATION_PAGES.map((p) => ({
+  title: p.title,
+  description: p.description,
+  path: p.path,
+  image: p.image,
+  jsonLd: breadcrumbs([{ name: p.heading, path: p.path }]),
+})));
 
 export function pageMeta(path: string): SEOProps {
   const page = STATIC_PAGES.find((p) => p.path === path);

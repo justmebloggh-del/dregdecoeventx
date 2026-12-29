@@ -3,6 +3,7 @@ import React, { lazy, Suspense, useEffect, useState } from 'react';
 import { BrowserRouter as Router, Routes, Route, useLocation, Link } from 'react-router-dom';
 import { useSEO } from './seo';
 import { NOT_FOUND } from './seoRoutes';
+import { LOCATION_PAGES } from './locations';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import NewsletterPopup from './components/NewsletterPopup';
@@ -20,6 +21,7 @@ const AdminInboxPage = lazy(() => import('./pages/AdminInboxPage'));
 const WeddingsPage = lazy(() => import('./pages/WeddingsPage'));
 const CorporatePage = lazy(() => import('./pages/CorporatePage'));
 const BookConsultPage = lazy(() => import('./pages/BookConsultPage'));
+const LocationPage = lazy(() => import('./pages/LocationPage'));
 const BlogPage = lazy(() => import('./pages/BlogPage'));
 const BlogPostPage = lazy(() => import('./pages/BlogPostPage'));
 
@@ -107,6 +109,7 @@ const AppLayout: React.FC = () => {
           <Route path="/weddings" element={<WeddingsPage />} />
           <Route path="/corporate" element={<CorporatePage />} />
           <Route path="/book" element={<BookConsultPage />} />
+          {LOCATION_PAGES.map((p) => <Route key={p.path} path={p.path} element={<LocationPage />} />)}
           <Route path="/blog" element={<BlogPage />} />
           <Route path="/blog/:id" element={<BlogPostPage />} />
           <Route path="/consult" element={<ConsultPage />} />

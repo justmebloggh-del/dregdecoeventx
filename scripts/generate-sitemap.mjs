@@ -14,6 +14,7 @@ const pages = [
   ['/', 'weekly', 1.0], ['/services', 'monthly', 0.9], ['/weddings', 'monthly', 0.9], ['/corporate', 'monthly', 0.9],
   ['/book', 'monthly', 0.9], ['/about', 'monthly', 0.8], ['/portfolio', 'weekly', 0.8], ['/contact', 'monthly', 0.8],
   ['/gallery', 'weekly', 0.7], ['/blog', 'weekly', 0.7],
+  ['/wedding-decorator-hull', 'monthly', 0.8], ['/ghanaian-wedding-planner-uk', 'monthly', 0.8], ['/event-decorator-accra', 'monthly', 0.8],
   ...ids('SERVICES', 'id').map((i) => [`/services/${i}`, 'monthly', 0.7]),
   ...ids('PORTFOLIO', 'id').map((i) => [`/portfolio/${i}`, 'monthly', 0.6]),
   ...blog.map((b) => [`/blog/${b.id}`, 'monthly', 0.6, b.date]),
