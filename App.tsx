@@ -2,6 +2,7 @@
 import React, { lazy, Suspense, useEffect, useState } from 'react';
 import { BrowserRouter as Router, Routes, Route, useLocation, Link } from 'react-router-dom';
 import { useSEO } from './seo';
+import { NOT_FOUND } from './seoRoutes';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import NewsletterPopup from './components/NewsletterPopup';
@@ -23,7 +24,7 @@ const BlogPage = lazy(() => import('./pages/BlogPage'));
 const BlogPostPage = lazy(() => import('./pages/BlogPostPage'));
 
 const NotFound: React.FC = () => {
-  useSEO({ title: 'Page Not Found', description: 'The page you are looking for could not be found.', path: '/404', noindex: true });
+  useSEO(NOT_FOUND);
   return (
     <div className="min-h-[70vh] flex items-center justify-center px-4 text-center">
       <div>

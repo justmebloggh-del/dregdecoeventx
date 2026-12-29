@@ -1,6 +1,7 @@
 
 import React, { useState, useRef, useEffect } from 'react';
-import { useSEO, breadcrumbs } from '../seo';
+import { useSEO } from '../seo';
+import { pageMeta } from '../seoRoutes';
 import { Link } from 'react-router-dom';
 import { PORTFOLIO } from '../constants';
 
@@ -21,12 +22,7 @@ const categories = ['All', 'Wedding', 'Corporate', 'Traditional', 'Milestone'];
 
 const PortfolioListPage: React.FC = () => {
 
-  useSEO({
-    title: 'Event Portfolio & Case Studies',
-    description: 'Browse weddings, galas and cultural celebrations produced by ODREG in Accra, Hull and across the UK and Ghana.',
-    path: '/portfolio',
-    jsonLd: breadcrumbs([{ name: 'Portfolio', path: '/portfolio' }]),
-  });
+  useSEO(pageMeta('/portfolio'));
 
   const [activeCategory, setActiveCategory] = useState('All');
   const gridSection = useIntersection();

@@ -1,6 +1,7 @@
 
 import React, { useRef, useEffect, useState } from 'react';
-import { useSEO, breadcrumbs } from '../seo';
+import { useSEO } from '../seo';
+import { pageMeta } from '../seoRoutes';
 import { Link } from 'react-router-dom';
 import { PORTFOLIO, TESTIMONIALS, SERVICES } from '../constants';
 
@@ -53,13 +54,7 @@ const weddingService = SERVICES.find(s => s.id === 'wedding-planning');
 
 const WeddingsPage: React.FC = () => {
 
-  useSEO({
-    title: 'Luxury Wedding Planning & Decoration in Hull, UK and Ghana',
-    description: 'Full-service wedding planning, decor and coordination for traditional, white and cross-cultural weddings in Hull, the UK and Accra. See our work and book a consultation.',
-    path: '/weddings',
-    image: '/images/the-blue-and-gold-royal-union.webp',
-    jsonLd: breadcrumbs([{ name: 'Weddings', path: '/weddings' }]),
-  });
+  useSEO(pageMeta('/weddings'));
 
   const intro = useIntersection();
   const packages = useIntersection();

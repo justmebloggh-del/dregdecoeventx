@@ -1,6 +1,7 @@
 
 import React, { useRef, useEffect, useState } from 'react';
 import { useSEO } from '../seo';
+import { pageMeta } from '../seoRoutes';
 import { Link } from 'react-router-dom';
 import { TESTIMONIALS, SERVICES, EVENT_TYPES, FEATURED_BLOG_POSTS, PORTFOLIO } from '../constants';
 
@@ -52,11 +53,7 @@ const CounterStat: React.FC<{ target: number; suffix: string; label: string; sta
 
 const HomePage: React.FC = () => {
 
-  useSEO({
-    title: 'ODREG Decor & Eventx Services | Event Management & Decoration in Ghana & the UK',
-    description: 'Luxury wedding decoration, corporate event management, conferences and traditional ceremonies in Hull, the UK and Accra, Ghana. Book a free consultation with ODREG.',
-    path: '/',
-  });
+  useSEO(pageMeta('/'));
 
   const eventTypesSection = useIntersection();
   const statsSection = useIntersection();

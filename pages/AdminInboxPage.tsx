@@ -1,6 +1,7 @@
 
 import React, { useState, useEffect, useCallback } from 'react';
 import { useSEO } from '../seo';
+import { pageMeta } from '../seoRoutes';
 import { Link } from 'react-router-dom';
 import { InquiryMessage } from '../types';
 
@@ -8,7 +9,7 @@ const SESSION_KEY = 'odreg_admin_token';
 
 const AdminInboxPage: React.FC = () => {
 
-  useSEO({ title: 'Admin', description: 'Admin', path: '/admin', noindex: true });
+  useSEO(pageMeta('/admin'));
 
   const [authenticated, setAuthenticated] = useState(false);
   const [checking, setChecking] = useState(() => !!sessionStorage.getItem(SESSION_KEY));

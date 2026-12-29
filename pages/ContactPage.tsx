@@ -1,6 +1,7 @@
 
 import React, { useState, useEffect } from 'react';
-import { useSEO, breadcrumbs } from '../seo';
+import { useSEO } from '../seo';
+import { pageMeta } from '../seoRoutes';
 import { useLocation } from 'react-router-dom';
 import { CONTACT_INFO, SERVICES, WHATSAPP_LINK, INSTAGRAM_URL, FACEBOOK_URL, TIKTOK_URL } from '../constants';
 import { getEventAdvice } from '../services/geminiService';
@@ -10,12 +11,7 @@ const GETFORM_ENDPOINT = '';
 
 const ContactPage: React.FC = () => {
 
-  useSEO({
-    title: 'Contact Us',
-    description: 'Contact ODREG Decor & Eventx Services: 15 Manvers Street, Kingston upon Hull HU3 1BB. Call +44 7442 852561 (UK) or +233 20 235 0250 (Ghana), or message us on WhatsApp.',
-    path: '/contact',
-    jsonLd: breadcrumbs([{ name: 'Contact', path: '/contact' }]),
-  });
+  useSEO(pageMeta('/contact'));
 
   const location = useLocation();
   const [chatInput, setChatInput] = useState('');

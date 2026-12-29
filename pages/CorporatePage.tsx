@@ -1,6 +1,7 @@
 
 import React, { useRef, useEffect, useState } from 'react';
-import { useSEO, breadcrumbs } from '../seo';
+import { useSEO } from '../seo';
+import { pageMeta } from '../seoRoutes';
 import { Link } from 'react-router-dom';
 import { PORTFOLIO, TESTIMONIALS, SERVICES } from '../constants';
 
@@ -38,13 +39,7 @@ const eventFormats = [
 
 const CorporatePage: React.FC = () => {
 
-  useSEO({
-    title: 'Corporate Event & Conference Management, UK and Ghana',
-    description: 'Conferences, galas, award nights and product launches managed end to end by ODREG, with stage management, protocol and decor across the UK and Ghana.',
-    path: '/corporate',
-    image: '/images/international-awards-night2.webp',
-    jsonLd: breadcrumbs([{ name: 'Corporate Events', path: '/corporate' }]),
-  });
+  useSEO(pageMeta('/corporate'));
 
   const intro = useIntersection();
   const formats = useIntersection();

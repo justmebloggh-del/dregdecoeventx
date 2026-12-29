@@ -17,7 +17,9 @@ export interface SEOProps {
   publishedTime?: string;
 }
 
-const absolute = (url: string) => (url.startsWith('http') ? url : `${SITE_URL}${url.startsWith('/') ? '' : '/'}${url}`);
+export const formatTitle = (title: string, path: string) => (path === '/' ? title : `${title} | ${SITE_NAME}`);
+
+export const absolute = (url: string) => (url.startsWith('http') ? url : `${SITE_URL}${url.startsWith('/') ? '' : '/'}${url}`);
 
 const setMeta = (attr: 'name' | 'property', key: string, content: string) => {
   let el = document.head.querySelector<HTMLMetaElement>(`meta[${attr}="${key}"]`);
@@ -44,7 +46,7 @@ export const breadcrumbs = (items: { name: string; path: string }[]) => ({
 export function useSEO({ title, description, path, image, type = 'website', noindex, jsonLd, publishedTime }: SEOProps) {
   const ld = jsonLd ? JSON.stringify(jsonLd) : '';
   useEffect(() => {
-    const fullTitle = path === '/' ? title : `${title} | ${SITE_NAME}`;
+    const fullTitle = formatTitle(title, path);
     const url = `${SITE_URL}${path === '/' ? '/' : path}`;
     const img = absolute(image || DEFAULT_IMAGE);
 

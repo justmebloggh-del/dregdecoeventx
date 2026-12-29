@@ -1,6 +1,7 @@
 
 import React, { useRef, useEffect, useState } from 'react';
-import { useSEO, breadcrumbs } from '../seo';
+import { useSEO } from '../seo';
+import { pageMeta } from '../seoRoutes';
 import { Link, useParams, useNavigate } from 'react-router-dom';
 import { BLOG_POSTS, getBlogPostBySlug } from '../constants';
 import { BlogPost } from '../types';
@@ -39,19 +40,7 @@ const BlogPostPage: React.FC = () => {
 
   const post = getBlogPostBySlug(id || '');
 
-  useSEO({
-    title: post ? post.title : 'Article Not Found',
-    description: post ? post.excerpt : 'This article could not be found.',
-    path: `/blog/${id}`,
-    image: post?.image,
-    type: 'article',
-    noindex: !post,
-    publishedTime: post?.date,
-    jsonLd: post ? [
-      { '@context': 'https://schema.org', '@type': 'BlogPosting', headline: post.title, description: post.excerpt, image: `https://www.odregdeco.com${post.image}`, datePublished: post.date, dateModified: post.date, author: { '@type': 'Person', name: post.author }, publisher: { '@id': 'https://www.odregdeco.com/#organization' }, mainEntityOfPage: `https://www.odregdeco.com/blog/${post.slug}` },
-      breadcrumbs([{ name: 'Blog', path: '/blog' }, { name: post.title, path: `/blog/${post.slug}` }]),
-    ] : undefined,
-  });
+  useSEO(pageMeta(`/blog/${id}`));
 
 
   useEffect(() => {

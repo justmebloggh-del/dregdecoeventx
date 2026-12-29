@@ -1,6 +1,7 @@
 
 import React, { useState } from 'react';
-import { useSEO, breadcrumbs } from '../seo';
+import { useSEO } from '../seo';
+import { pageMeta } from '../seoRoutes';
 import { useParams, Link } from 'react-router-dom';
 import { PORTFOLIO } from '../constants';
 
@@ -8,14 +9,7 @@ const PortfolioDetail: React.FC = () => {
   const { id } = useParams<{ id: string }>();
   const project = PORTFOLIO.find(p => p.id === id);
 
-  useSEO({
-    title: project ? `${project.title}, ${project.location}` : 'Project Not Found',
-    description: project ? project.description : 'This project could not be found.',
-    path: `/portfolio/${id}`,
-    image: project?.images[0],
-    noindex: !project,
-    jsonLd: project ? breadcrumbs([{ name: 'Portfolio', path: '/portfolio' }, { name: project.title, path: `/portfolio/${id}` }]) : undefined,
-  });
+  useSEO(pageMeta(`/portfolio/${id}`));
 
   const [currentSlide, setCurrentSlide] = useState(0);
 

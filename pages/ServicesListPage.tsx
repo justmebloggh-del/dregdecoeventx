@@ -1,6 +1,7 @@
 
 import React, { useRef, useEffect, useState } from 'react';
-import { useSEO, breadcrumbs } from '../seo';
+import { useSEO } from '../seo';
+import { pageMeta } from '../seoRoutes';
 import { Link } from 'react-router-dom';
 import { SERVICES } from '../constants';
 
@@ -25,12 +26,7 @@ const ArrowRight = () => (
 
 const ServicesListPage: React.FC = () => {
 
-  useSEO({
-    title: 'Event Management, Decoration & Protocol Services',
-    description: 'Event planning, decoration, coordination, protocol, wedding planning, corporate events and tour management from ODREG in Hull, the UK and Ghana.',
-    path: '/services',
-    jsonLd: breadcrumbs([{ name: 'Services', path: '/services' }]),
-  });
+  useSEO(pageMeta('/services'));
 
   const introSection = useIntersection();
   const gridSection = useIntersection();

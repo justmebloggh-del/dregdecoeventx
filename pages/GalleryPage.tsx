@@ -1,6 +1,7 @@
 
 import React, { useState, useEffect, useRef, useCallback } from 'react';
-import { useSEO, breadcrumbs } from '../seo';
+import { useSEO } from '../seo';
+import { pageMeta } from '../seoRoutes';
 import { Link } from 'react-router-dom';
 
 interface GalleryItem {
@@ -63,12 +64,7 @@ const ChevronRight = () => (
 
 const GalleryPage: React.FC = () => {
 
-  useSEO({
-    title: 'Event Decor Photo Gallery',
-    description: 'Photos from ODREG weddings, corporate events, traditional ceremonies and decor installations in Ghana and the UK.',
-    path: '/gallery',
-    jsonLd: breadcrumbs([{ name: 'Gallery', path: '/gallery' }]),
-  });
+  useSEO(pageMeta('/gallery'));
 
   const [activeCategory, setActiveCategory] = useState('All');
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);

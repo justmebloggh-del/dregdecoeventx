@@ -1,6 +1,7 @@
 
 import React, { useRef, useEffect, useState } from 'react';
-import { useSEO, breadcrumbs } from '../seo';
+import { useSEO } from '../seo';
+import { pageMeta } from '../seoRoutes';
 import { Link } from 'react-router-dom';
 import { BLOG_POSTS, FEATURED_BLOG_POSTS } from '../constants';
 import { BlogPost } from '../types';
@@ -83,12 +84,7 @@ const BlogCard: React.FC<{ post: BlogPost; featured?: boolean }> = ({ post, feat
 
 const BlogPage: React.FC = () => {
 
-  useSEO({
-    title: 'Event Planning Blog: Wedding, Decor & Corporate Tips',
-    description: 'Guides and ideas on planning Ghanaian weddings in the UK, luxury decor, table settings, corporate event trends and heritage tours.',
-    path: '/blog',
-    jsonLd: breadcrumbs([{ name: 'Blog', path: '/blog' }]),
-  });
+  useSEO(pageMeta('/blog'));
 
   const grid = useIntersection();
   const [activeCategory, setActiveCategory] = useState<BlogPost['category'] | 'all'>('all');

@@ -1,6 +1,7 @@
 
 import React from 'react';
-import { useSEO, breadcrumbs } from '../seo';
+import { useSEO } from '../seo';
+import { pageMeta } from '../seoRoutes';
 import { useParams, Link } from 'react-router-dom';
 import { SERVICES } from '../constants';
 
@@ -8,17 +9,7 @@ const ServiceDetail: React.FC = () => {
   const { id } = useParams<{ id: string }>();
   const service = SERVICES.find(s => s.id === id);
 
-  useSEO({
-    title: service ? service.title : 'Service Not Found',
-    description: service ? service.description : 'This service could not be found.',
-    path: `/services/${id}`,
-    image: service?.image,
-    noindex: !service,
-    jsonLd: service ? [
-      { '@context': 'https://schema.org', '@type': 'Service', name: service.title, description: service.description, provider: { '@id': 'https://www.odregdeco.com/#organization' }, areaServed: ['United Kingdom', 'Ghana'] },
-      breadcrumbs([{ name: 'Services', path: '/services' }, { name: service.title, path: `/services/${id}` }]),
-    ] : undefined,
-  });
+  useSEO(pageMeta(`/services/${id}`));
 
 
   const handleImgError = (e: React.SyntheticEvent<HTMLImageElement>) => {

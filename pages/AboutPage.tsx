@@ -1,6 +1,7 @@
 
 import React, { useRef, useEffect, useState } from 'react';
-import { useSEO, breadcrumbs } from '../seo';
+import { useSEO } from '../seo';
+import { pageMeta } from '../seoRoutes';
 import { Link } from 'react-router-dom';
 import { TEAM } from '../constants';
 
@@ -19,12 +20,7 @@ const useIntersection = (threshold = 0.12) => {
 
 const AboutPage: React.FC = () => {
 
-  useSEO({
-    title: 'About Us',
-    description: 'Meet the ODREG Decor & Eventx team: a UK and Ghana based event management and decoration company known for precision planning, cultural expertise and flawless execution.',
-    path: '/about',
-    jsonLd: breadcrumbs([{ name: 'About', path: '/about' }]),
-  });
+  useSEO(pageMeta('/about'));
 
   const story = useIntersection();
   const stats = useIntersection();

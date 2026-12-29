@@ -1,6 +1,7 @@
 
 import React, { useState, useRef, useEffect } from 'react';
-import { useSEO, breadcrumbs } from '../seo';
+import { useSEO } from '../seo';
+import { pageMeta } from '../seoRoutes';
 import { Link } from 'react-router-dom';
 import { CONTACT_INFO } from '../constants';
 
@@ -62,12 +63,7 @@ const whyChooseUs = [
 
 const BookConsultPage: React.FC = () => {
 
-  useSEO({
-    title: 'Book a Free Event Consultation',
-    description: 'Tell us about your wedding, corporate event or celebration and book a consultation with the ODREG team in Hull, the UK or Ghana.',
-    path: '/book',
-    jsonLd: breadcrumbs([{ name: 'Book a Consultation', path: '/book' }]),
-  });
+  useSEO(pageMeta('/book'));
 
   const formSection = useIntersection();
   const whySection = useIntersection();
