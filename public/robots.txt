@@ -1,4 +1,6 @@
 User-agent: *
 Allow: /
+Disallow: /admin
+Disallow: /consult
 
 Sitemap: https://www.odregdeco.com/sitemap.xml

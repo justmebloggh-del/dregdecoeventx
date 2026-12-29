@@ -1,5 +1,6 @@
 
 import React, { useRef, useEffect, useState } from 'react';
+import { useSEO, breadcrumbs } from '../seo';
 import { Link } from 'react-router-dom';
 import { TEAM } from '../constants';
 
@@ -17,6 +18,14 @@ const useIntersection = (threshold = 0.12) => {
 };
 
 const AboutPage: React.FC = () => {
+
+  useSEO({
+    title: 'About Us',
+    description: 'Meet the ODREG Decor & Eventx team: a UK and Ghana based event management and decoration company known for precision planning, cultural expertise and flawless execution.',
+    path: '/about',
+    jsonLd: breadcrumbs([{ name: 'About', path: '/about' }]),
+  });
+
   const story = useIntersection();
   const stats = useIntersection();
   const values = useIntersection();
@@ -38,11 +47,11 @@ const AboutPage: React.FC = () => {
       {/* Hero */}
       <section className="relative h-[60vh] min-h-[500px] flex items-end overflow-hidden bg-noir">
         <img
-          src="/images/philosophy.jpg"
+          src="/images/halldeco.webp"
           alt="ODREG luxury interior"
           className="absolute inset-0 w-full h-full object-cover opacity-55 animate-slow-zoom"
           fetchPriority="high"
-        onError={e => { (e.target as HTMLImageElement).src = '/images/eventdeco.jpg'; }}
+        onError={e => { (e.target as HTMLImageElement).src = '/images/eventdeco.webp'; }}
           />
         <div className="absolute inset-0 bg-gradient-to-t from-noir via-noir/30 to-transparent" />
         <div className="absolute inset-0 bg-gradient-to-r from-noir/60 to-transparent" />
@@ -90,7 +99,7 @@ const AboutPage: React.FC = () => {
                 <div className="space-y-4">
                   <div className="aspect-[3/4] overflow-hidden bg-beige">
                     <img
-                      src="/images/Our UK Operations.jpg"
+                      src="/images/our-uk-operations-2.webp"
                       alt="UK operations"
                       loading="lazy"
                       className="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
@@ -108,7 +117,7 @@ const AboutPage: React.FC = () => {
                   </div>
                   <div className="aspect-[3/4] overflow-hidden bg-beige">
                     <img
-                      src="/images/TORGAG Heritage Experience 3.jpg"
+                      src="/images/torgag-heritage-experience-3.webp"
                       alt="Ghana heritage"
                       loading="lazy"
                       className="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
@@ -189,7 +198,7 @@ const AboutPage: React.FC = () => {
                     alt={member.name}
                     loading="lazy"
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-                    onError={e => { (e.target as HTMLImageElement).src = '/images/eventdeco.jpg'; }}
+                    onError={e => { (e.target as HTMLImageElement).src = '/images/eventdeco.webp'; }}
                   />
                 </div>
                 <div className="p-6">
@@ -214,7 +223,7 @@ const AboutPage: React.FC = () => {
           <div className={`grid grid-cols-1 lg:grid-cols-2 gap-16 items-center transition-all duration-700 ${partnership.visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
             <div className="aspect-[4/3] overflow-hidden bg-beige">
               <img
-                src="/images/TORGAG Heritage Experience .jpg"
+                src="/images/torgag-heritage-experience.webp"
                 alt="TORGAG partnership"
                 loading="lazy"
                 className="w-full h-full object-cover hover:scale-105 transition-transform duration-700"

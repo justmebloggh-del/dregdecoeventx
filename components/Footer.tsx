@@ -162,7 +162,7 @@ const Footer: React.FC = () => {
           <div className="sm:col-span-2 lg:col-span-1">
             <Link to="/" className="inline-block mb-6 logo-img-wrap group" aria-label="ODREG Home">
               <img
-                src="/images/odc_logo_transparent.png"
+                src="/images/odc-logo-transparent.webp"
                 alt="ODREG Deco & Eventx"
                 className="h-12 w-auto object-contain transition-transform duration-500 group-hover:scale-[1.05]"
                 onError={e => { (e.target as HTMLImageElement).style.display = 'none'; }}
@@ -228,7 +228,7 @@ const Footer: React.FC = () => {
               <div>
                 <p className="font-semibold text-xs uppercase tracking-wider mb-1 text-white">United Kingdom</p>
                 <p className="leading-relaxed text-xs mb-1">{CONTACT_INFO.address}</p>
-                <a href="tel:+447442852562" className="transition-colors hover:text-gold-light" style={{ color: 'var(--gold)' }}>+44 7442 852 562</a>
+                <a href="tel:+447442852561" className="transition-colors hover:text-gold-light" style={{ color: 'var(--gold)' }}>+44 7442 852 561</a>
               </div>
               <div>
                 <p className="font-semibold text-xs uppercase tracking-wider mb-1 text-white">Ghana</p>

@@ -89,11 +89,11 @@ const Navbar: React.FC = () => {
             <Link to="/" className="logo-link flex-shrink-0 group" aria-label="ODREG Home">
               <div className="logo-entrance logo-img-wrap rounded-sm transition-all duration-500 bg-transparent">
                 <img
-                  src="/images/odc_logo_transparent.png"
+                  src="/images/odc-logo-transparent.webp"
                   alt="ODREG Deco & Eventx"
                   className="h-9 w-auto object-contain transition-transform duration-500 group-hover:scale-[1.05]"
                   fetchPriority="high"
-                  onError={e => { (e.target as HTMLImageElement).src = '/images/logo.jpeg'; }}
+                  onError={e => { (e.target as HTMLImageElement).src = '/images/logo.webp'; }}
                 />
               </div>
             </Link>
@@ -158,7 +158,7 @@ const Navbar: React.FC = () => {
             {/* Right CTAs */}
             <div className="flex items-center gap-3">
               <a
-                href="https://wa.me/447442852562?text=Hello%20ODREG%2C%20I%27d%20like%20to%20inquire%20about%20your%20event%20services."
+                href="https://wa.me/447442852561?text=Hello%20ODREG%2C%20I%27d%20like%20to%20inquire%20about%20your%20event%20services."
                 target="_blank"
                 rel="noopener noreferrer"
                 className={`hidden md:flex items-center gap-2 text-[10px] font-bold uppercase tracking-widest transition-colors ${textColor} hover:text-gold`}
@@ -209,10 +209,10 @@ const Navbar: React.FC = () => {
             {/* Mobile logo */}
             <div className="absolute top-5 left-6 bg-transparent">
               <img
-                src="/images/odc_logo_transparent.png"
+                src="/images/odc-logo-transparent.webp"
                 alt="ODREG"
                 className="h-8 w-auto object-contain"
-                onError={e => { (e.target as HTMLImageElement).src = '/images/logo.jpeg'; }}
+                onError={e => { (e.target as HTMLImageElement).src = '/images/logo.webp'; }}
               />
             </div>
 
@@ -254,7 +254,7 @@ const Navbar: React.FC = () => {
                 Book Free Consultation
               </Link>
               <a
-                href="https://wa.me/447442852562?text=Hello%20ODREG%2C%20I%27d%20like%20to%20inquire%20about%20your%20event%20services."
+                href="https://wa.me/447442852561?text=Hello%20ODREG%2C%20I%27d%20like%20to%20inquire%20about%20your%20event%20services."
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => setMenuOpen(false)}
@@ -286,7 +286,7 @@ const Navbar: React.FC = () => {
 
       {/* WhatsApp floating button */}
       <a
-        href="https://wa.me/447442852562?text=Hello%20ODREG%20DECO%2C%20I%20would%20like%20to%20inquire%20about%20your%20event%20services."
+        href="https://wa.me/447442852561?text=Hello%20ODREG%20DECO%2C%20I%20would%20like%20to%20inquire%20about%20your%20event%20services."
         target="_blank"
         rel="noopener noreferrer"
         className="fixed bottom-8 right-8 z-40 w-14 h-14 rounded-full flex items-center justify-center shadow-2xl wa-btn"

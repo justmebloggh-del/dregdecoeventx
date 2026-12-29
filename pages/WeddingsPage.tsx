@@ -1,5 +1,6 @@
 
 import React, { useRef, useEffect, useState } from 'react';
+import { useSEO, breadcrumbs } from '../seo';
 import { Link } from 'react-router-dom';
 import { PORTFOLIO, TESTIMONIALS, SERVICES } from '../constants';
 
@@ -51,6 +52,15 @@ const weddingTestimonials = TESTIMONIALS.filter(t => t.event);
 const weddingService = SERVICES.find(s => s.id === 'wedding-planning');
 
 const WeddingsPage: React.FC = () => {
+
+  useSEO({
+    title: 'Luxury Wedding Planning & Decoration in Hull, UK and Ghana',
+    description: 'Full-service wedding planning, decor and coordination for traditional, white and cross-cultural weddings in Hull, the UK and Accra. See our work and book a consultation.',
+    path: '/weddings',
+    image: '/images/the-blue-and-gold-royal-union.webp',
+    jsonLd: breadcrumbs([{ name: 'Weddings', path: '/weddings' }]),
+  });
+
   const intro = useIntersection();
   const packages = useIntersection();
   const gallery = useIntersection();
@@ -73,11 +83,11 @@ const WeddingsPage: React.FC = () => {
       {/* Hero */}
       <section className="relative h-[70vh] min-h-[560px] flex items-end overflow-hidden bg-noir">
         <img
-          src="/images/The Blue & Gold Royal Union .jpg"
+          src="/images/the-blue-and-gold-royal-union.webp"
           alt="Luxury wedding by ODREG"
           className="absolute inset-0 w-full h-full object-cover opacity-55 animate-slow-zoom"
           fetchPriority="high"
-        onError={e => { (e.target as HTMLImageElement).src = '/images/eventdeco.jpg'; }}
+        onError={e => { (e.target as HTMLImageElement).src = '/images/eventdeco.webp'; }}
           />
         <div className="absolute inset-0 bg-gradient-to-t from-noir via-noir/30 to-transparent" />
         <div className="absolute inset-0 bg-gradient-to-r from-noir/60 to-transparent" />
@@ -140,7 +150,7 @@ const WeddingsPage: React.FC = () => {
               <div className="grid grid-cols-2 gap-4">
                 <div className="space-y-4">
                   <div className="aspect-[3/4] overflow-hidden">
-                    <img src="/images/coupledance.jpg" alt="Wedding ceremony" loading="lazy" className="w-full h-full object-cover hover:scale-105 transition-transform duration-700" />
+                    <img src="/images/coupledance.webp" alt="Wedding ceremony" loading="lazy" className="w-full h-full object-cover hover:scale-105 transition-transform duration-700" />
                   </div>
                   <div className="bg-noir p-5 text-center">
                     <p className="text-gold text-[10px] uppercase tracking-widest font-bold">White Wedding</p>
@@ -151,7 +161,7 @@ const WeddingsPage: React.FC = () => {
                     <p className="text-noir text-[10px] uppercase tracking-widest font-bold">Traditional Rites</p>
                   </div>
                   <div className="aspect-[3/4] overflow-hidden">
-                    <img src="/images/Traditional marriage Rites3.jpg" alt="Traditional ceremony" loading="lazy" className="w-full h-full object-cover hover:scale-105 transition-transform duration-700" />
+                    <img src="/images/traditional-marriage-rites3.webp" alt="Traditional ceremony" loading="lazy" className="w-full h-full object-cover hover:scale-105 transition-transform duration-700" />
                   </div>
                 </div>
               </div>
@@ -242,7 +252,7 @@ const WeddingsPage: React.FC = () => {
                 className={`group relative overflow-hidden aspect-[4/3] bg-noir transition-all duration-700 ${gallery.visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}
                 style={{ transitionDelay: `${i * 120}ms` }}
               >
-                <img src={item.images[0]} alt={item.title} loading="lazy" className="w-full h-full object-cover opacity-80 group-hover:scale-105 group-hover:opacity-100 transition-all duration-700" onError={e => { (e.target as HTMLImageElement).src = '/images/eventdeco.jpg'; }} />
+                <img src={item.images[0]} alt={item.title} loading="lazy" className="w-full h-full object-cover opacity-80 group-hover:scale-105 group-hover:opacity-100 transition-all duration-700" onError={e => { (e.target as HTMLImageElement).src = '/images/eventdeco.webp'; }} />
                 <div className="absolute inset-0 bg-gradient-to-t from-noir/80 to-transparent" />
                 <div className="absolute inset-x-0 bottom-0 p-8">
                   <p className="text-gold text-[10px] uppercase tracking-widest font-bold mb-2">{item.location} · {item.year}</p>

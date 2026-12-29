@@ -1,5 +1,6 @@
 
 import React, { useRef, useEffect, useState } from 'react';
+import { useSEO, breadcrumbs } from '../seo';
 import { Link } from 'react-router-dom';
 import { BLOG_POSTS, FEATURED_BLOG_POSTS } from '../constants';
 import { BlogPost } from '../types';
@@ -50,7 +51,7 @@ const BlogCard: React.FC<{ post: BlogPost; featured?: boolean }> = ({ post, feat
         alt={post.title}
         loading="lazy"
         className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-        onError={e => { (e.target as HTMLImageElement).src = '/images/eventdeco.jpg'; }}
+        onError={e => { (e.target as HTMLImageElement).src = '/images/eventdeco.webp'; }}
       />
     </div>
     <div className={`p-8 flex flex-col justify-center ${featured ? '' : ''}`}>
@@ -81,6 +82,14 @@ const BlogCard: React.FC<{ post: BlogPost; featured?: boolean }> = ({ post, feat
 );
 
 const BlogPage: React.FC = () => {
+
+  useSEO({
+    title: 'Event Planning Blog: Wedding, Decor & Corporate Tips',
+    description: 'Guides and ideas on planning Ghanaian weddings in the UK, luxury decor, table settings, corporate event trends and heritage tours.',
+    path: '/blog',
+    jsonLd: breadcrumbs([{ name: 'Blog', path: '/blog' }]),
+  });
+
   const grid = useIntersection();
   const [activeCategory, setActiveCategory] = useState<BlogPost['category'] | 'all'>('all');
 
@@ -99,11 +108,11 @@ const BlogPage: React.FC = () => {
       {/* Hero */}
       <section className="relative h-[45vh] min-h-[380px] flex items-end overflow-hidden bg-noir">
         <img
-          src="/images/nicedeco.jpg"
+          src="/images/nicedeco.webp"
           alt="ODREG Blog"
           className="absolute inset-0 w-full h-full object-cover opacity-40 animate-slow-zoom"
           fetchPriority="high"
-        onError={e => { (e.target as HTMLImageElement).src = '/images/eventdeco.jpg'; }}
+        onError={e => { (e.target as HTMLImageElement).src = '/images/eventdeco.webp'; }}
           />
         <div className="absolute inset-0 bg-gradient-to-t from-noir via-noir/40 to-transparent" />
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-20 w-full">

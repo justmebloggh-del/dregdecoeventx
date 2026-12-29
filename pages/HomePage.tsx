@@ -1,5 +1,6 @@
 
 import React, { useRef, useEffect, useState } from 'react';
+import { useSEO } from '../seo';
 import { Link } from 'react-router-dom';
 import { TESTIMONIALS, SERVICES, EVENT_TYPES, FEATURED_BLOG_POSTS, PORTFOLIO } from '../constants';
 
@@ -50,6 +51,13 @@ const CounterStat: React.FC<{ target: number; suffix: string; label: string; sta
 };
 
 const HomePage: React.FC = () => {
+
+  useSEO({
+    title: 'ODREG Decor & Eventx Services | Event Management & Decoration in Ghana & the UK',
+    description: 'Luxury wedding decoration, corporate event management, conferences and traditional ceremonies in Hull, the UK and Accra, Ghana. Book a free consultation with ODREG.',
+    path: '/',
+  });
+
   const eventTypesSection = useIntersection();
   const statsSection = useIntersection();
   const servicesSection = useIntersection();
@@ -66,15 +74,15 @@ const HomePage: React.FC = () => {
   }, []);
 
   const heroImages = [
-    '/images/The Blue & Gold Royal Union .jpg',
-    '/images/International Awards Night2 .jpg',
-    '/images/Traditional marriage Rites3.jpg',
-    '/images/TORGAG Heritage Experience .jpg',
-    '/images/coupledance.jpg',
-    '/images/nicedeco.jpg',
-    '/images/weddinganniversary1.jpg',
-    '/images/halldeco.jpg',
-    '/images/walldeco.jpg',
+    '/images/the-blue-and-gold-royal-union.webp',
+    '/images/international-awards-night2.webp',
+    '/images/traditional-marriage-rites3.webp',
+    '/images/torgag-heritage-experience.webp',
+    '/images/coupledance.webp',
+    '/images/nicedeco.webp',
+    '/images/weddinganniversary1.webp',
+    '/images/halldeco.webp',
+    '/images/walldeco.webp',
   ];
   const [heroIndex, setHeroIndex] = useState(0);
   useEffect(() => {
@@ -115,11 +123,11 @@ const HomePage: React.FC = () => {
           >
             <img
               src={src}
-              alt=""
+              alt={`ODREG event showcase ${i + 1}`}
               className="w-full h-full object-cover animate-slow-zoom"
               fetchPriority={i === 0 ? 'high' : 'low'}
               loading={i === 0 ? 'eager' : 'lazy'}
-              onError={e => { (e.target as HTMLImageElement).src = '/images/eventdeco.jpg'; }}
+              onError={e => { (e.target as HTMLImageElement).src = '/images/eventdeco.webp'; }}
             />
           </div>
         ))}
@@ -265,7 +273,7 @@ const HomePage: React.FC = () => {
                   alt={ev.name}
                   loading="lazy"
                   className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
-                  onError={e => { (e.target as HTMLImageElement).src = '/images/eventdeco.jpg'; }}
+                  onError={e => { (e.target as HTMLImageElement).src = '/images/eventdeco.webp'; }}
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-noir/90 via-noir/20 to-transparent" />
                 {ev.tag && (
@@ -289,7 +297,7 @@ const HomePage: React.FC = () => {
       {/* ─── STATS ──────────────────────────────────────────────────────────────── */}
       <section ref={statsSection.ref} className="py-24 px-4 sm:px-6 lg:px-8 relative overflow-hidden" style={{ background: 'var(--noir)' }}>
         <div className="absolute inset-0 opacity-5">
-          <img src="/images/The Blue & Gold Royal Union .jpg" alt="" className="w-full h-full object-cover" />
+          <img src="/images/the-blue-and-gold-royal-union.webp" alt="" aria-hidden="true" className="w-full h-full object-cover" />
         </div>
         <div className="relative z-10 max-w-7xl mx-auto">
           <div className="text-center mb-16">
@@ -382,7 +390,7 @@ const HomePage: React.FC = () => {
                   alt={item.title}
                   loading="lazy"
                   className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
-                  onError={e => { (e.target as HTMLImageElement).src = '/images/eventdeco.jpg'; }}
+                  onError={e => { (e.target as HTMLImageElement).src = '/images/eventdeco.webp'; }}
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-noir/90 via-noir/20 to-transparent" />
                 <div className="absolute top-5 left-5">
@@ -572,7 +580,7 @@ const HomePage: React.FC = () => {
                     alt={post.title}
                     loading="lazy"
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-                    onError={e => { (e.target as HTMLImageElement).src = '/images/eventdeco.jpg'; }}
+                    onError={e => { (e.target as HTMLImageElement).src = '/images/eventdeco.webp'; }}
                   />
                 </div>
                 <div className="flex items-center gap-4 mb-4">
@@ -597,8 +605,8 @@ const HomePage: React.FC = () => {
       {/* ─── CTA BANNER ─────────────────────────────────────────────────────────────── */}
       <section className="relative py-36 overflow-hidden text-center px-4" style={{ background: 'var(--noir)' }}>
         <img
-          src="/images/coupledance.jpg"
-          alt=""
+          src="/images/coupledance.webp"
+          alt="" aria-hidden="true"
           className="absolute inset-0 w-full h-full object-cover opacity-15"
           loading="lazy"
         />

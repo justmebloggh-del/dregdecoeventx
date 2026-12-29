@@ -1,5 +1,6 @@
 
 import React from 'react';
+import { useSEO, breadcrumbs } from '../seo';
 import { useParams, Link } from 'react-router-dom';
 import { SERVICES } from '../constants';
 
@@ -7,8 +8,21 @@ const ServiceDetail: React.FC = () => {
   const { id } = useParams<{ id: string }>();
   const service = SERVICES.find(s => s.id === id);
 
+  useSEO({
+    title: service ? service.title : 'Service Not Found',
+    description: service ? service.description : 'This service could not be found.',
+    path: `/services/${id}`,
+    image: service?.image,
+    noindex: !service,
+    jsonLd: service ? [
+      { '@context': 'https://schema.org', '@type': 'Service', name: service.title, description: service.description, provider: { '@id': 'https://www.odregdeco.com/#organization' }, areaServed: ['United Kingdom', 'Ghana'] },
+      breadcrumbs([{ name: 'Services', path: '/services' }, { name: service.title, path: `/services/${id}` }]),
+    ] : undefined,
+  });
+
+
   const handleImgError = (e: React.SyntheticEvent<HTMLImageElement>) => {
-    (e.target as HTMLImageElement).src = '/images/eventdeco.jpg';
+    (e.target as HTMLImageElement).src = '/images/eventdeco.webp';
   };
 
   if (!service) {
@@ -129,7 +143,7 @@ const ServiceDetail: React.FC = () => {
                 <div className="mt-8 pt-8 border-t border-white/10 space-y-3">
                   <div className="flex items-center gap-3 text-xs text-white/60">
                     <span className="text-gold font-bold w-6">UK</span>
-                    <a href="tel:+447442852562" className="hover:text-gold transition-colors">+44 7442 852562</a>
+                    <a href="tel:+447442852561" className="hover:text-gold transition-colors">+44 7442 852561</a>
                   </div>
                   <div className="flex items-center gap-3 text-xs text-white/60">
                     <span className="text-gold font-bold w-6">GH</span>

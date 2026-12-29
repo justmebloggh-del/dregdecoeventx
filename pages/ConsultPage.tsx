@@ -1,5 +1,6 @@
 
 import React, { useState, useRef, useEffect } from 'react';
+import { useSEO } from '../seo';
 import { Link } from 'react-router-dom';
 import { getEventAdvice } from '../services/geminiService';
 
@@ -9,6 +10,13 @@ interface Message {
 }
 
 const ConsultPage: React.FC = () => {
+
+  useSEO({
+    title: 'AI Event Consultant',
+    description: 'Ask our AI Eventx consultant for event planning and decoration ideas, then book a human consultation with ODREG.',
+    path: '/consult',
+  });
+
   const [input, setInput] = useState('');
   const [messages, setMessages] = useState<Message[]>([]);
   const [isLoading, setIsLoading] = useState(false);

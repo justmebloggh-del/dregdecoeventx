@@ -1,5 +1,6 @@
 
 import React, { useState, useEffect } from 'react';
+import { useSEO, breadcrumbs } from '../seo';
 import { useLocation } from 'react-router-dom';
 import { CONTACT_INFO, SERVICES, WHATSAPP_LINK, INSTAGRAM_URL, FACEBOOK_URL, TIKTOK_URL } from '../constants';
 import { getEventAdvice } from '../services/geminiService';
@@ -8,6 +9,14 @@ import { InquiryMessage } from '../types';
 const GETFORM_ENDPOINT = '';
 
 const ContactPage: React.FC = () => {
+
+  useSEO({
+    title: 'Contact Us',
+    description: 'Contact ODREG Decor & Eventx Services: 15 Manvers Street, Kingston upon Hull HU3 1BB. Call +44 7442 852561 (UK) or +233 20 235 0250 (Ghana), or message us on WhatsApp.',
+    path: '/contact',
+    jsonLd: breadcrumbs([{ name: 'Contact', path: '/contact' }]),
+  });
+
   const location = useLocation();
   const [chatInput, setChatInput] = useState('');
   const [chatResponse, setChatResponse] = useState<string | null>(null);
@@ -141,7 +150,7 @@ const ContactPage: React.FC = () => {
                 {
                   region: 'United Kingdom',
                   address: CONTACT_INFO.address,
-                  phone: '+44 7442 852 562',
+                  phone: '+44 7442 852 561',
                   email: CONTACT_INFO.email,
                 },
                 {

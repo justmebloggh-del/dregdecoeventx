@@ -1,5 +1,6 @@
 
 import React, { useRef, useEffect, useState } from 'react';
+import { useSEO, breadcrumbs } from '../seo';
 import { Link } from 'react-router-dom';
 import { PORTFOLIO, TESTIMONIALS, SERVICES } from '../constants';
 
@@ -36,6 +37,15 @@ const eventFormats = [
 ];
 
 const CorporatePage: React.FC = () => {
+
+  useSEO({
+    title: 'Corporate Event & Conference Management, UK and Ghana',
+    description: 'Conferences, galas, award nights and product launches managed end to end by ODREG, with stage management, protocol and decor across the UK and Ghana.',
+    path: '/corporate',
+    image: '/images/international-awards-night2.webp',
+    jsonLd: breadcrumbs([{ name: 'Corporate Events', path: '/corporate' }]),
+  });
+
   const intro = useIntersection();
   const formats = useIntersection();
   const servicesSection = useIntersection();
@@ -48,11 +58,11 @@ const CorporatePage: React.FC = () => {
       {/* Hero */}
       <section className="relative h-[70vh] min-h-[560px] flex items-end overflow-hidden bg-noir">
         <img
-          src="/images/International Awards Night2 .jpg"
+          src="/images/international-awards-night2.webp"
           alt="Corporate event by ODREG"
           className="absolute inset-0 w-full h-full object-cover opacity-50 animate-slow-zoom"
           fetchPriority="high"
-        onError={e => { (e.target as HTMLImageElement).src = '/images/eventdeco.jpg'; }}
+        onError={e => { (e.target as HTMLImageElement).src = '/images/eventdeco.webp'; }}
           />
         <div className="absolute inset-0 bg-gradient-to-t from-noir via-noir/30 to-transparent" />
         <div className="absolute inset-0 bg-gradient-to-r from-noir/70 to-transparent" />
@@ -114,11 +124,11 @@ const CorporatePage: React.FC = () => {
             <div className={`transition-all duration-1000 delay-200 ${intro.visible ? 'opacity-100 translate-x-0' : 'opacity-0 translate-x-8'}`}>
               <div className="grid grid-cols-1 gap-4">
                 <div className="aspect-[16/9] overflow-hidden">
-                  <img src="/images/eventmangement.jpg" alt="Corporate event" loading="lazy" className="w-full h-full object-cover hover:scale-105 transition-transform duration-700" />
+                  <img src="/images/eventmangement.webp" alt="Corporate event" loading="lazy" className="w-full h-full object-cover hover:scale-105 transition-transform duration-700" />
                 </div>
                 <div className="grid grid-cols-2 gap-4">
                   <div className="aspect-square overflow-hidden">
-                    <img src="/images/halldeco.jpg" alt="Awards gala" loading="lazy" className="w-full h-full object-cover hover:scale-105 transition-transform duration-700" />
+                    <img src="/images/halldeco.webp" alt="Awards gala" loading="lazy" className="w-full h-full object-cover hover:scale-105 transition-transform duration-700" />
                   </div>
                   <div className="aspect-square bg-noir flex items-center justify-center p-6 text-center">
                     <div>
@@ -201,7 +211,7 @@ const CorporatePage: React.FC = () => {
                 className={`group relative overflow-hidden aspect-[4/3] bg-noir transition-all duration-700 ${portfolioSection.visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}
                 style={{ transitionDelay: `${i * 120}ms` }}
               >
-                <img src={item.images[0]} alt={item.title} loading="lazy" className="w-full h-full object-cover opacity-80 group-hover:scale-105 group-hover:opacity-100 transition-all duration-700" onError={e => { (e.target as HTMLImageElement).src = '/images/eventdeco.jpg'; }} />
+                <img src={item.images[0]} alt={item.title} loading="lazy" className="w-full h-full object-cover opacity-80 group-hover:scale-105 group-hover:opacity-100 transition-all duration-700" onError={e => { (e.target as HTMLImageElement).src = '/images/eventdeco.webp'; }} />
                 <div className="absolute inset-0 bg-gradient-to-t from-noir/80 to-transparent" />
                 <div className="absolute inset-x-0 bottom-0 p-8">
                   <p className="text-gold text-[10px] uppercase tracking-widest font-bold mb-2">{item.location} · {item.year}</p>

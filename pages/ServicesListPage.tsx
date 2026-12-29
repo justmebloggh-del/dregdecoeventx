@@ -1,5 +1,6 @@
 
 import React, { useRef, useEffect, useState } from 'react';
+import { useSEO, breadcrumbs } from '../seo';
 import { Link } from 'react-router-dom';
 import { SERVICES } from '../constants';
 
@@ -23,6 +24,14 @@ const ArrowRight = () => (
 );
 
 const ServicesListPage: React.FC = () => {
+
+  useSEO({
+    title: 'Event Management, Decoration & Protocol Services',
+    description: 'Event planning, decoration, coordination, protocol, wedding planning, corporate events and tour management from ODREG in Hull, the UK and Ghana.',
+    path: '/services',
+    jsonLd: breadcrumbs([{ name: 'Services', path: '/services' }]),
+  });
+
   const introSection = useIntersection();
   const gridSection = useIntersection();
   const featuredSection = useIntersection();
@@ -33,11 +42,11 @@ const ServicesListPage: React.FC = () => {
       {/* Hero */}
       <section className="relative flex items-end overflow-hidden" style={{ background: 'var(--noir)', minHeight: '55vh' }}>
         <img
-          src="/images/eventdeco.jpg"
+          src="/images/eventdeco.webp"
           alt="ODREG Services"
           className="absolute inset-0 w-full h-full object-cover opacity-35 animate-slow-zoom"
           fetchPriority="high"
-        onError={e => { (e.target as HTMLImageElement).src = '/images/eventdeco.jpg'; }}
+        onError={e => { (e.target as HTMLImageElement).src = '/images/eventdeco.webp'; }}
           />
         <div className="absolute inset-0" style={{ background: 'linear-gradient(to top, var(--noir) 35%, transparent)' }} />
         <div className="absolute inset-0" style={{ background: 'linear-gradient(to right, rgba(36,59,83,0.7), transparent)' }} />
@@ -101,7 +110,7 @@ const ServicesListPage: React.FC = () => {
                     loading="lazy"
                     className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700"
                     style={{ minHeight: '200px' }}
-                    onError={e => { (e.target as HTMLImageElement).src = '/images/eventdeco.jpg'; }}
+                    onError={e => { (e.target as HTMLImageElement).src = '/images/eventdeco.webp'; }}
                   />
                 </div>
 
@@ -164,7 +173,7 @@ const ServicesListPage: React.FC = () => {
                     alt={service.title}
                     loading="lazy"
                     className="w-full h-full object-cover"
-                    onError={e => { (e.target as HTMLImageElement).src = '/images/eventdeco.jpg'; }}
+                    onError={e => { (e.target as HTMLImageElement).src = '/images/eventdeco.webp'; }}
                   />
                 </div>
                 <div className="absolute -bottom-4 px-4 py-2" style={{ left: idx % 2 !== 0 ? 'auto' : '2rem', right: idx % 2 !== 0 ? '2rem' : 'auto', background: 'var(--gold)' }}>

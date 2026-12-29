@@ -1,5 +1,6 @@
 
 import React, { useState, useRef, useEffect } from 'react';
+import { useSEO, breadcrumbs } from '../seo';
 import { Link } from 'react-router-dom';
 import { CONTACT_INFO } from '../constants';
 
@@ -60,6 +61,14 @@ const whyChooseUs = [
 ];
 
 const BookConsultPage: React.FC = () => {
+
+  useSEO({
+    title: 'Book a Free Event Consultation',
+    description: 'Tell us about your wedding, corporate event or celebration and book a consultation with the ODREG team in Hull, the UK or Ghana.',
+    path: '/book',
+    jsonLd: breadcrumbs([{ name: 'Book a Consultation', path: '/book' }]),
+  });
+
   const formSection = useIntersection();
   const whySection = useIntersection();
 
@@ -121,11 +130,11 @@ const BookConsultPage: React.FC = () => {
       {/* Hero */}
       <section className="relative h-[45vh] min-h-[380px] flex items-end overflow-hidden bg-noir">
         <img
-          src="/images/couplewalk.jpg"
+          src="/images/couplewalk.webp"
           alt="ODREG consultation"
           className="absolute inset-0 w-full h-full object-cover opacity-40 animate-slow-zoom"
           fetchPriority="high"
-        onError={e => { (e.target as HTMLImageElement).src = '/images/eventdeco.jpg'; }}
+        onError={e => { (e.target as HTMLImageElement).src = '/images/eventdeco.webp'; }}
           />
         <div className="absolute inset-0 bg-gradient-to-t from-noir via-noir/40 to-transparent" />
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-20 w-full">
@@ -305,7 +314,7 @@ const BookConsultPage: React.FC = () => {
                 <div className="space-y-4 text-sm">
                   <div>
                     <p className="font-semibold text-charcoal text-xs uppercase tracking-wider mb-1">United Kingdom</p>
-                    <a href="tel:+447442852562" className="text-gold hover:text-gold-dark transition-colors">+44 7442 852 562</a>
+                    <a href="tel:+447442852561" className="text-gold hover:text-gold-dark transition-colors">+44 7442 852 561</a>
                   </div>
                   <div>
                     <p className="font-semibold text-charcoal text-xs uppercase tracking-wider mb-1">Ghana</p>

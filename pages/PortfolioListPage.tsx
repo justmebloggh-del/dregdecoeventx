@@ -1,5 +1,6 @@
 
 import React, { useState, useRef, useEffect } from 'react';
+import { useSEO, breadcrumbs } from '../seo';
 import { Link } from 'react-router-dom';
 import { PORTFOLIO } from '../constants';
 
@@ -19,6 +20,14 @@ const useIntersection = (threshold = 0.08) => {
 const categories = ['All', 'Wedding', 'Corporate', 'Traditional', 'Milestone'];
 
 const PortfolioListPage: React.FC = () => {
+
+  useSEO({
+    title: 'Event Portfolio & Case Studies',
+    description: 'Browse weddings, galas and cultural celebrations produced by ODREG in Accra, Hull and across the UK and Ghana.',
+    path: '/portfolio',
+    jsonLd: breadcrumbs([{ name: 'Portfolio', path: '/portfolio' }]),
+  });
+
   const [activeCategory, setActiveCategory] = useState('All');
   const gridSection = useIntersection();
 
@@ -32,11 +41,11 @@ const PortfolioListPage: React.FC = () => {
       {/* Hero */}
       <section className="relative overflow-hidden flex items-end" style={{ background: 'var(--noir)', minHeight: '60vh' }}>
         <img
-          src="/images/eventxdeco.jpg"
+          src="/images/eventxdeco.webp"
           alt="ODREG Portfolio"
           className="absolute inset-0 w-full h-full object-cover opacity-30 animate-slow-zoom"
           fetchPriority="high"
-        onError={e => { (e.target as HTMLImageElement).src = '/images/eventdeco.jpg'; }}
+        onError={e => { (e.target as HTMLImageElement).src = '/images/eventdeco.webp'; }}
           />
         <div className="absolute inset-0" style={{ background: 'linear-gradient(to top, var(--noir) 30%, transparent)' }} />
         <div className="absolute inset-0" style={{ background: 'linear-gradient(to right, rgba(36,59,83,0.6), transparent)' }} />
@@ -112,7 +121,7 @@ const PortfolioListPage: React.FC = () => {
                   alt={item.title}
                   className="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition-transform duration-1000"
                   loading="lazy"
-                  onError={e => { (e.target as HTMLImageElement).src = '/images/eventdeco.jpg'; }}
+                  onError={e => { (e.target as HTMLImageElement).src = '/images/eventdeco.webp'; }}
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-noir/95 via-noir/20 to-transparent" />
 

@@ -1,13 +1,18 @@
 
 import React, { useState, useEffect, useCallback } from 'react';
+import { useSEO } from '../seo';
 import { Link } from 'react-router-dom';
 import { InquiryMessage } from '../types';
 
-const ADMIN_PASS = 'odreg2024admin';
-const SESSION_KEY = 'odreg_admin_session';
+const SESSION_KEY = 'odreg_admin_token';
 
 const AdminInboxPage: React.FC = () => {
-  const [authenticated, setAuthenticated] = useState(() => sessionStorage.getItem(SESSION_KEY) === '1');
+
+  useSEO({ title: 'Admin', description: 'Admin', path: '/admin', noindex: true });
+
+  const [authenticated, setAuthenticated] = useState(false);
+  const [checking, setChecking] = useState(() => !!sessionStorage.getItem(SESSION_KEY));
+  const [loggingIn, setLoggingIn] = useState(false);
   const [password, setPassword] = useState('');
   const [authError, setAuthError] = useState('');
   const [messages, setMessages] = useState<InquiryMessage[]>([]);
@@ -24,14 +29,34 @@ const AdminInboxPage: React.FC = () => {
     if (authenticated) load();
   }, [authenticated, load]);
 
-  const handleAuth = (e: React.SyntheticEvent<HTMLFormElement>) => {
+  // Re-validate any stored token with the server on load.
+  useEffect(() => {
+    const token = sessionStorage.getItem(SESSION_KEY);
+    if (!token) return;
+    fetch('/api/admin-verify', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ token }) })
+      .then(r => { if (r.ok) setAuthenticated(true); else sessionStorage.removeItem(SESSION_KEY); })
+      .catch(() => sessionStorage.removeItem(SESSION_KEY))
+      .finally(() => setChecking(false));
+  }, []);
+
+  const handleAuth = async (e: React.SyntheticEvent<HTMLFormElement>) => {
     e.preventDefault();
-    if (password === ADMIN_PASS) {
-      sessionStorage.setItem(SESSION_KEY, '1');
-      setAuthenticated(true);
-      setAuthError('');
-    } else {
-      setAuthError('Incorrect password. Please try again.');
+    setLoggingIn(true);
+    setAuthError('');
+    try {
+      const r = await fetch('/api/admin-login', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ password }) });
+      const data = await r.json().catch(() => ({}));
+      if (r.ok && data.token) {
+        sessionStorage.setItem(SESSION_KEY, data.token);
+        setAuthenticated(true);
+        setPassword('');
+      } else {
+        setAuthError(data.error || 'Login failed. Please try again.');
+      }
+    } catch {
+      setAuthError('Could not reach the server. Please try again.');
+    } finally {
+      setLoggingIn(false);
     }
   };
 
@@ -67,6 +92,8 @@ const AdminInboxPage: React.FC = () => {
   const subscribers = JSON.parse(localStorage.getItem('odreg_subscribers') || '[]');
   const selected = messages.find(m => m.id === selectedId);
 
+  if (checking) return <div className="min-h-screen" style={{ background: 'var(--noir)' }} />;
+
   if (!authenticated) {
     return (
       <div className="min-h-screen flex items-center justify-center px-4" style={{ background: 'var(--noir)' }}>
@@ -98,10 +125,11 @@ const AdminInboxPage: React.FC = () => {
             </div>
             <button
               type="submit"
-              className="w-full py-3.5 text-white font-bold text-xs uppercase tracking-widest transition-all duration-300"
+              disabled={loggingIn}
+              className="w-full py-3.5 disabled:opacity-60 text-white font-bold text-xs uppercase tracking-widest transition-all duration-300"
               style={{ background: 'var(--noir)' }}
             >
-              Access Dashboard
+              {loggingIn ? 'Checking…' : 'Access Dashboard'}
             </button>
           </form>
 

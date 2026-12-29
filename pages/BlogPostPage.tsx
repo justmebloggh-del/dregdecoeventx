@@ -1,5 +1,6 @@
 
 import React, { useRef, useEffect, useState } from 'react';
+import { useSEO, breadcrumbs } from '../seo';
 import { Link, useParams, useNavigate } from 'react-router-dom';
 import { BLOG_POSTS, getBlogPostBySlug } from '../constants';
 import { BlogPost } from '../types';
@@ -38,6 +39,21 @@ const BlogPostPage: React.FC = () => {
 
   const post = getBlogPostBySlug(id || '');
 
+  useSEO({
+    title: post ? post.title : 'Article Not Found',
+    description: post ? post.excerpt : 'This article could not be found.',
+    path: `/blog/${id}`,
+    image: post?.image,
+    type: 'article',
+    noindex: !post,
+    publishedTime: post?.date,
+    jsonLd: post ? [
+      { '@context': 'https://schema.org', '@type': 'BlogPosting', headline: post.title, description: post.excerpt, image: `https://www.odregdeco.com${post.image}`, datePublished: post.date, dateModified: post.date, author: { '@type': 'Person', name: post.author }, publisher: { '@id': 'https://www.odregdeco.com/#organization' }, mainEntityOfPage: `https://www.odregdeco.com/blog/${post.slug}` },
+      breadcrumbs([{ name: 'Blog', path: '/blog' }, { name: post.title, path: `/blog/${post.slug}` }]),
+    ] : undefined,
+  });
+
+
   useEffect(() => {
     if (!post) navigate('/blog', { replace: true });
   }, [post, navigate]);
@@ -72,7 +88,7 @@ const BlogPostPage: React.FC = () => {
           alt={post.title}
           className="absolute inset-0 w-full h-full object-cover opacity-55 animate-slow-zoom"
           fetchPriority="high"
-          onError={e => { (e.target as HTMLImageElement).src = '/images/eventdeco.jpg'; }}
+          onError={e => { (e.target as HTMLImageElement).src = '/images/eventdeco.webp'; }}
         />
         <div className="absolute inset-0 bg-gradient-to-t from-noir via-noir/40 to-transparent" />
         <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-20 w-full">
@@ -169,7 +185,7 @@ const BlogPostPage: React.FC = () => {
                   className="group bg-white border border-sand hover:border-gold/20 hover:shadow-lg transition-all duration-500 block"
                 >
                   <div className="aspect-[16/9] overflow-hidden">
-                    <img src={p.image} alt={p.title} loading="lazy" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" onError={e => { (e.target as HTMLImageElement).src = '/images/eventdeco.jpg'; }} />
+                    <img src={p.image} alt={p.title} loading="lazy" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" onError={e => { (e.target as HTMLImageElement).src = '/images/eventdeco.webp'; }} />
                   </div>
                   <div className="p-6">
                     <div className="flex items-center gap-3 mb-3">

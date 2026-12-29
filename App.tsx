@@ -1,24 +1,39 @@
 
-import React, { useEffect, useState } from 'react';
-import { HashRouter as Router, Routes, Route, useLocation, Link } from 'react-router-dom';
+import React, { lazy, Suspense, useEffect, useState } from 'react';
+import { BrowserRouter as Router, Routes, Route, useLocation, Link } from 'react-router-dom';
+import { useSEO } from './seo';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import NewsletterPopup from './components/NewsletterPopup';
 import HomePage from './pages/HomePage';
-import ServicesListPage from './pages/ServicesListPage';
-import ServiceDetail from './pages/ServiceDetail';
-import PortfolioListPage from './pages/PortfolioListPage';
-import PortfolioDetail from './pages/PortfolioDetail';
-import GalleryPage from './pages/GalleryPage';
-import ContactPage from './pages/ContactPage';
-import AboutPage from './pages/AboutPage';
-import ConsultPage from './pages/ConsultPage';
-import AdminInboxPage from './pages/AdminInboxPage';
-import WeddingsPage from './pages/WeddingsPage';
-import CorporatePage from './pages/CorporatePage';
-import BookConsultPage from './pages/BookConsultPage';
-import BlogPage from './pages/BlogPage';
-import BlogPostPage from './pages/BlogPostPage';
+
+const ServicesListPage = lazy(() => import('./pages/ServicesListPage'));
+const ServiceDetail = lazy(() => import('./pages/ServiceDetail'));
+const PortfolioListPage = lazy(() => import('./pages/PortfolioListPage'));
+const PortfolioDetail = lazy(() => import('./pages/PortfolioDetail'));
+const GalleryPage = lazy(() => import('./pages/GalleryPage'));
+const ContactPage = lazy(() => import('./pages/ContactPage'));
+const AboutPage = lazy(() => import('./pages/AboutPage'));
+const ConsultPage = lazy(() => import('./pages/ConsultPage'));
+const AdminInboxPage = lazy(() => import('./pages/AdminInboxPage'));
+const WeddingsPage = lazy(() => import('./pages/WeddingsPage'));
+const CorporatePage = lazy(() => import('./pages/CorporatePage'));
+const BookConsultPage = lazy(() => import('./pages/BookConsultPage'));
+const BlogPage = lazy(() => import('./pages/BlogPage'));
+const BlogPostPage = lazy(() => import('./pages/BlogPostPage'));
+
+const NotFound: React.FC = () => {
+  useSEO({ title: 'Page Not Found', description: 'The page you are looking for could not be found.', path: '/404', noindex: true });
+  return (
+    <div className="min-h-[70vh] flex items-center justify-center px-4 text-center">
+      <div>
+        <p className="text-gold text-[10px] uppercase tracking-[0.5em] font-bold mb-4">Error 404</p>
+        <h1 className="font-serif text-4xl text-charcoal mb-6">Page not found</h1>
+        <Link to="/" className="text-gold font-semibold hover:underline">← Back to home</Link>
+      </div>
+    </div>
+  );
+};
 
 const ScrollToTop: React.FC = () => {
   const { pathname } = useLocation();
@@ -79,6 +94,7 @@ const AppLayout: React.FC = () => {
     <div className="min-h-screen flex flex-col" style={{ backgroundColor: 'var(--cream)', color: 'var(--charcoal)' }}>
       <Navbar />
       <main className="flex-grow">
+        <Suspense fallback={<div className="min-h-screen" />}>
         <Routes>
           <Route path="/" element={<HomePage />} />
           <Route path="/about" element={<AboutPage />} />
@@ -95,7 +111,9 @@ const AppLayout: React.FC = () => {
           <Route path="/consult" element={<ConsultPage />} />
           <Route path="/contact" element={<ContactPage />} />
           <Route path="/admin" element={<AdminInboxPage />} />
+          <Route path="*" element={<NotFound />} />
         </Routes>
+        </Suspense>
       </main>
       <Footer />
       <NewsletterPopup />

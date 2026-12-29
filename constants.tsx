@@ -3,11 +3,11 @@ import { Service, PortfolioItem, ContactDetails, Testimonial, BlogPost, EventTyp
 
 export const CONTACT_INFO: ContactDetails = {
   address: "15 Manvers Street, Kingston upon Hull, HU3 1BB, UK",
-  phones: ["+447442852562", "+233202350250"],
+  phones: ["+447442852561", "+233202350250"],
   email: "odregconsult@gmail.com"
 };
 
-export const WHATSAPP_LINK = "https://wa.me/447442852562?text=Hello%20ODREG%20DECO%2C%20I%20would%20like%20to%20inquire%20about%20your%20luxury%20decor%20collection.";
+export const WHATSAPP_LINK = "https://wa.me/447442852561?text=Hello%20ODREG%20DECO%2C%20I%20would%20like%20to%20inquire%20about%20your%20luxury%20decor%20collection.";
 
 export const INSTAGRAM_URL = "https://www.instagram.com/odregdecor_eventx?igsh=MTN2aXcyb2NhZndsaw==";
 export const FACEBOOK_URL = "https://www.facebook.com/share/14U53t7HfoY/?mibextid=wwXIfr";
@@ -19,7 +19,7 @@ export const EVENT_TYPES: EventType[] = [
     id: "weddings",
     name: "Weddings",
     description: "Royal-inspired ceremonies blending British elegance with Ghanaian tradition. From intimate garden weddings to grand palace-style receptions.",
-    image: "/images/The Blue & Gold Royal Union .jpg",
+    image: "/images/the-blue-and-gold-royal-union.webp",
     link: "/weddings",
     tag: "Most Popular"
   },
@@ -27,14 +27,14 @@ export const EVENT_TYPES: EventType[] = [
     id: "corporate",
     name: "Corporate Events",
     description: "Award galas, product launches, and executive summits executed with military precision and luxury staging.",
-    image: "/images/International Awards Night2 .jpg",
+    image: "/images/international-awards-night2.webp",
     link: "/corporate"
   },
   {
     id: "traditional",
     name: "Traditional Ceremonies",
     description: "Authentic Ghanaian Knocking ceremonies, outdoorings, and naming ceremonies honoured with deep cultural respect.",
-    image: "/images/Traditional marriage Rites3.jpg",
+    image: "/images/traditional-marriage-rites3.webp",
     link: "/services/event-planning",
     tag: "Heritage"
   },
@@ -42,21 +42,21 @@ export const EVENT_TYPES: EventType[] = [
     id: "birthday",
     name: "Milestone Celebrations",
     description: "Landmark birthdays, anniversaries, and life achievements celebrated in unforgettable luxury.",
-    image: "/images/weddinganniversary1.jpg",
+    image: "/images/weddinganniversary1.webp",
     link: "/services/decoration"
   },
   {
     id: "private-dining",
     name: "Private Dining",
     description: "Intimate supper clubs and bespoke dining experiences with artisan table design and immersive cultural menus.",
-    image: "/images/halldeco.jpg",
+    image: "/images/halldeco.webp",
     link: "/services/decoration"
   },
   {
     id: "tours",
     name: "Heritage Tours",
     description: "Curated cultural journeys through Ghana's most significant heritage sites in partnership with TORGAG.",
-    image: "/images/TORGAG Heritage Experience .jpg",
+    image: "/images/torgag-heritage-experience.webp",
     link: "/services/tour-management",
     tag: "Ghana"
   }
@@ -69,7 +69,7 @@ export const SERVICES: Service[] = [
     title: "Eventx Planning & Consulting",
     description: "Bridging UK strategy with Ghanaian heritage for unforgettable unions.",
     fullContent: "Our planning service focuses on the intricate details of traditional and modern unions. From the custom-tailored Kente selection to the coordination of outdoor ceremonies in Hull or Accra, we honour heritage with modern technical precision. We manage venue sourcing, supplier negotiation, timeline creation, and full on-day coordination — so you simply arrive and experience.",
-    image: "/images/couplekiss.jpg",
+    image: "/images/couplekiss.webp",
     icon: "📜",
     features: ["Venue sourcing & negotiation", "Supplier management", "Timeline creation", "Budget planning", "On-day coordination", "Post-event review"]
   },
@@ -78,7 +78,7 @@ export const SERVICES: Service[] = [
     title: "Bespoke Decoration & Design",
     description: "Majestic stage designs featuring royal thrones and custom lighting.",
     fullContent: "We specialise in 'Royal Scaping'. Our signature setups include golden sunburst crowns, ornate velvet-lined thrones, and colour-coordinated backdrops that transform a ceremony into a majestic royal experience. Every element is selected and arranged by our in-house design team to create spaces that photograph beautifully and feel extraordinary in person.",
-    image: "/images/walldeco.jpg",
+    image: "/images/walldeco.webp",
     icon: "✨",
     features: ["Royal throne staging", "Custom floral design", "Backdrop & draping", "Lighting design", "Table centrepieces", "Decor hire & styling"]
   },
@@ -87,7 +87,7 @@ export const SERVICES: Service[] = [
     title: "On-Day Coordination",
     description: "High-pressure stage management for corporate galas and elite weddings.",
     fullContent: "We ensure your programme is flawless. We manage everything from lighting transitions to the professional flow of VIP speakers, ensuring every minute counts. Our coordination team uses military-grade timeline management and direct radio communication between all departments.",
-    image: "/images/eventmangement.jpg",
+    image: "/images/eventmangement.webp",
     icon: "⏱️",
     features: ["Military-grade timelines", "Radio communication team", "Supplier management", "Guest flow management", "Emergency contingency", "Post-event debrief"]
   },
@@ -96,7 +96,7 @@ export const SERVICES: Service[] = [
     title: "Professional Protocol & Ushering",
     description: "Elite guest management for dignitaries and high-society circles.",
     fullContent: "Our protocol officers provide a level of service that matches the elegance of your guests. We manage VIP seating, hospitality, and diplomatic etiquette with absolute discretion and grace. Our team has experience managing heads of state, traditional royalty, and corporate leaders across both the UK and Ghana.",
-    image: "/images/couplewalk.jpg",
+    image: "/images/couplewalk.webp",
     icon: "🤝",
     features: ["VIP seating & management", "Diplomatic etiquette", "Guest welcome & hosting", "Discretion guarantee", "Multilingual officers", "Post-event reporting"]
   },
@@ -105,7 +105,7 @@ export const SERVICES: Service[] = [
     title: "Cultural & Corporate Tour Management",
     description: "Immersive heritage journeys in partnership with TORGAG Ghana.",
     fullContent: "In collaboration with TORGAG, we offer immersive cultural experiences for corporate groups, diaspora communities and individuals. Explore the vibrant Kente markets of Bonwire, visit the Cape Coast Castle, or experience a traditional Durbar ceremony with professional local guides and seamless logistics.",
-    image: "/images/TORGAG Heritage Experience 2.jpg",
+    image: "/images/torgag-heritage-experience-2.webp",
     icon: "🌍",
     features: ["TORGAG-certified guides", "Heritage site visits", "Cultural immersion", "Group logistics", "Custom itineraries", "Corporate packages"]
   },
@@ -114,7 +114,7 @@ export const SERVICES: Service[] = [
     title: "Wedding Planning & Design",
     description: "Full-service luxury wedding planning from proposal to final dance.",
     fullContent: "From your first vision meeting to the final farewell, our dedicated wedding team manages every detail of your special day. We specialise in bridging cultural traditions — Ghanaian traditional rites, church ceremonies, and modern reception formats — with seamless logistics across UK and Ghana venues.",
-    image: "/images/eventdeco.jpg",
+    image: "/images/eventdeco.webp",
     icon: "💍",
     features: ["Full planning & design", "Cultural ceremony expertise", "Vendor curation", "Bridal styling liaison", "Day-of management", "UK & Ghana venues"]
   },
@@ -123,7 +123,7 @@ export const SERVICES: Service[] = [
     title: "Corporate Event Management",
     description: "Award ceremonies, product launches, and executive retreats at the highest standard.",
     fullContent: "Our corporate team delivers events that strengthen brand reputation and leave lasting impressions. From intimate boardroom dinners to 500-person gala evenings, we bring the same precision and luxury aesthetic that defines ODREG to the corporate world.",
-    image: "/images/International Awards Night.jpg",
+    image: "/images/international-awards-night.webp",
     icon: "🏆",
     features: ["Awards & gala management", "Product launches", "Executive retreats", "Brand-aligned staging", "AV & tech coordination", "Catering partnerships"]
   },
@@ -132,7 +132,7 @@ export const SERVICES: Service[] = [
     title: "Luxury Floristry & Styling",
     description: "Statement floral installations and bespoke table arrangements for every occasion.",
     fullContent: "Our floristry team creates immersive floral environments — from towering ceremony arches draped in tropical blooms to intimate table settings that carry through your colour story. We source fresh and dried botanicals from UK and Ghanaian growers, and can incorporate traditional elements such as kente ribbons and adinkra motifs into arrangements.",
-    image: "/images/nicedeco.jpg",
+    image: "/images/nicedeco.webp",
     icon: "🌸",
     features: ["Ceremony arches & installations", "Table arrangements", "Tropical & exotic blooms", "Dried floral designs", "Kente ribbon styling", "Bridal bouquets"]
   },
@@ -141,7 +141,7 @@ export const SERVICES: Service[] = [
     title: "Catering & Dining Curation",
     description: "Curated menus blending West African cuisine with international fine dining.",
     fullContent: "We partner with top-tier caterers across the UK and Ghana to deliver menus that are as memorable as the events themselves. From traditional Ghanaian dishes served banquet-style to contemporary fusion tasting menus, we handle all coordination, tastings, dietary requirements, and service training to ensure your guests experience exceptional dining.",
-    image: "/images/tabledeco3.jpg",
+    image: "/images/tabledeco3.webp",
     icon: "🍽️",
     features: ["Menu design & tastings", "Ghanaian cuisine specialists", "Dietary requirement management", "Beverage curation", "Service staff training", "Hire equipment coordination"]
   },
@@ -150,7 +150,7 @@ export const SERVICES: Service[] = [
     title: "Photography & Videography Liaison",
     description: "Connecting clients with award-winning photographers and cinematographers.",
     fullContent: "A great event deserves extraordinary documentation. Through our curated network of photographers and videographers across the UK and Ghana, we match clients with creatives whose style aligns with their vision. We handle all briefing, coordination, and post-production oversight so you receive a final product that truly captures the magic.",
-    image: "/images/coupleslfie.jpg",
+    image: "/images/coupleslfie.webp",
     icon: "📸",
     features: ["Photographer matching", "Cinematography coordination", "Drone footage", "Photo booth setups", "Social media packages", "Album & highlight reels"]
   }
@@ -165,8 +165,8 @@ export const PORTFOLIO: PortfolioItem[] = [
     description: "A masterclass in throne-room decoration and regal attire.",
     fullStory: "This event redefined traditional luxury. We designed a central stage featuring blue-and-gold hand-woven Kente that matched the couple's coronation-style crowns. The setup included gold-leafed thrones and sunburst halo backdrops, creating a truly divine atmosphere. Over 400 guests attended, including members of the Asantehene's court.",
     images: [
-      "/images/The Blue & Gold Royal Union .jpg",
-      "/images/The Blue & Gold Royal Union1.jpg"
+      "/images/the-blue-and-gold-royal-union.webp",
+      "/images/the-blue-and-gold-royal-union1.webp"
     ],
     category: "Wedding",
     guestCount: "400+",
@@ -179,8 +179,8 @@ export const PORTFOLIO: PortfolioItem[] = [
     description: "Professional stage management for the business community.",
     fullStory: "A celebration of industry leaders. ODREG managed the entire stage protocol, ensuring that the presentation of awards was handled with the utmost professionalism and perfect timing. The event was attended by 320 business leaders from across the UK and West Africa.",
     images: [
-      "/images/International Awards Night2 .jpg",
-      "/images/Our UK Operations.jpg"
+      "/images/international-awards-night2.webp",
+      "/images/our-uk-operations-2.webp"
     ],
     category: "Corporate",
     guestCount: "320",
@@ -193,8 +193,8 @@ export const PORTFOLIO: PortfolioItem[] = [
     description: "An ethereal outdoor wedding with cascading floral arches and candlelit dining.",
     fullStory: "Set in the grounds of a historic Leeds manor, this wedding blended English garden aesthetics with West African vibrancy. Our team created a 4-metre floral arch at the ceremony entrance, adorned with tropical blooms, gold ribbons, and hanging lanterns. The reception featured long banquet tables draped in ivory linen with towering gold candelabras and Kente-wrapped centrepieces.",
     images: [
-      "/images/couplekiss2.jpg",
-      "/images/coupledance.jpg"
+      "/images/couplekiss2.webp",
+      "/images/coupledance.webp"
     ],
     category: "Wedding",
     guestCount: "180",
@@ -207,8 +207,8 @@ export const PORTFOLIO: PortfolioItem[] = [
     description: "A landmark technology conference for 500 executives and innovators.",
     fullStory: "ODREG delivered end-to-end event management for one of Ghana's most prestigious annual technology conferences. Our team coordinated staging, AV, protocol, catering, and decor across a three-day event attended by ministers, CEOs, and international delegates. The staging design referenced Ghana's digital future through a visual language of gold circuit patterns and kente motifs.",
     images: [
-      "/images/Corporate Event Management1 .jpg",
-      "/images/glassimage.jpg"
+      "/images/corporate-event-management1.webp",
+      "/images/glassimage.webp"
     ],
     category: "Corporate",
     guestCount: "500",
@@ -221,8 +221,8 @@ export const PORTFOLIO: PortfolioItem[] = [
     description: "A traditional outdooring ceremony for a family of significance, blending Ashanti rites with modern luxury.",
     fullStory: "This was one of our most deeply meaningful commissions — coordinating an outdooring ceremony for a prominent Kumasi family, with over 250 guests including several traditional chiefs. Every element honoured Ashanti customs: the positioning of elders, the order of libation, the presentation of the child, and the progression of the feast. ODREG provided full decoration, protocol, catering liaison, and photography coordination.",
     images: [
-      "/images/Traditional Rites .jpg",
-      "/images/groundsdeco.jpg"
+      "/images/traditional-rites.webp",
+      "/images/groundsdeco.webp"
     ],
     category: "Traditional",
     guestCount: "250",
@@ -235,8 +235,8 @@ export const PORTFOLIO: PortfolioItem[] = [
     description: "A 60th anniversary gala for a prominent Hull family — intimate, opulent, unforgettable.",
     fullStory: "Sixty years of love deserved sixty moments of magic. For this extraordinary milestone, we transformed a Hull venue into a candlelit palace of ivory and platinum. The couple's love story was woven through the evening in floral installations, bespoke table décor, and a photo retrospective projected onto custom-built panels. The menu was curated in collaboration with the family's favourite chef, and the evening concluded with a private performance.",
     images: [
-      "/images/weddinganniversary1.jpg",
-      "/images/tabledeco3.jpg"
+      "/images/weddinganniversary1.webp",
+      "/images/tabledeco3.webp"
     ],
     category: "Milestone",
     guestCount: "90",
@@ -313,7 +313,7 @@ export const BLOG_POSTS: BlogPost[] = [
     authorRole: "Lead Wedding Planner, ODREG",
     date: "2026-04-15",
     readTime: 8,
-    image: "/images/beachdeco.jpg",
+    image: "/images/beachdeco.webp",
     tags: ["wedding", "Ghana", "UK", "planning", "Kente"],
     featured: true
   },
@@ -328,7 +328,7 @@ export const BLOG_POSTS: BlogPost[] = [
     authorRole: "Corporate Events Director, ODREG",
     date: "2026-03-22",
     readTime: 6,
-    image: "/images/Corporate Event Management .jpg",
+    image: "/images/corporate-event-management.webp",
     tags: ["corporate", "trends", "2026", "events", "design"]
   },
   {
@@ -342,7 +342,7 @@ export const BLOG_POSTS: BlogPost[] = [
     authorRole: "Lead Wedding Planner, ODREG",
     date: "2026-02-10",
     readTime: 7,
-    image: "/images/Traditional Rites .jpg",
+    image: "/images/traditional-rites.webp",
     tags: ["design", "royal scaping", "inspiration", "decor"],
     featured: true
   },
@@ -357,7 +357,7 @@ export const BLOG_POSTS: BlogPost[] = [
     authorRole: "TORGAG Partnership Director",
     date: "2026-01-28",
     readTime: 9,
-    image: "/images/TORGAG Heritage Experience 2.jpg",
+    image: "/images/torgag-heritage-experience-2.webp",
     tags: ["Ghana", "tours", "heritage", "TORGAG", "culture"]
   },
   {
@@ -371,7 +371,7 @@ export const BLOG_POSTS: BlogPost[] = [
     authorRole: "Lead Wedding Planner, ODREG",
     date: "2026-01-05",
     readTime: 6,
-    image: "/images/eventxdeco.jpg",
+    image: "/images/eventxdeco.webp",
     tags: ["wedding", "budget", "tips", "luxury", "planning"]
   },
   {
@@ -385,7 +385,7 @@ export const BLOG_POSTS: BlogPost[] = [
     authorRole: "Interior Styling Consultant, ODREG",
     date: "2025-12-18",
     readTime: 7,
-    image: "/images/halldeco.jpg",
+    image: "/images/halldeco.webp",
     tags: ["decor", "interior", "African heritage", "home styling", "inspiration"]
   },
   {
@@ -399,7 +399,7 @@ export const BLOG_POSTS: BlogPost[] = [
     authorRole: "Head of Design & Styling, ODREG",
     date: "2026-03-05",
     readTime: 5,
-    image: "/images/walkwaydeco.jpg",
+    image: "/images/walkwaydeco.webp",
     tags: ["wedding", "aisle", "walkway", "decor", "styling"]
   },
   {
@@ -413,7 +413,7 @@ export const BLOG_POSTS: BlogPost[] = [
     authorRole: "Head of Design & Styling, ODREG",
     date: "2025-11-20",
     readTime: 6,
-    image: "/images/tabledeco.jpg",
+    image: "/images/tabledeco.webp",
     tags: ["table setting", "decor", "luxury", "wedding", "dining"]
   },
   {
@@ -427,7 +427,7 @@ export const BLOG_POSTS: BlogPost[] = [
     authorRole: "Corporate Events Director, ODREG",
     date: "2025-10-14",
     readTime: 7,
-    image: "/images/couplewalkin.jpg",
+    image: "/images/couplewalkin.webp",
     tags: ["photography", "wedding", "tips", "couple", "planning"]
   },
   {
@@ -441,7 +441,7 @@ export const BLOG_POSTS: BlogPost[] = [
     authorRole: "Head of Design & Styling, ODREG",
     date: "2025-09-08",
     readTime: 6,
-    image: "/images/grassdeco.jpg",
+    image: "/images/grassdeco.webp",
     tags: ["outdoor", "events", "decor", "garden", "inspiration"]
   }
 ];
@@ -453,7 +453,7 @@ export const TEAM: TeamMember[] = [
     name: "Odelia Mensah",
     role: "Founder & Lead Wedding Planner",
     bio: "With 15 years of experience across UK and Ghanaian ceremonies, Odelia founded ODREG from a deep conviction that cultural heritage and modern luxury belong together. She personally oversees every wedding commission.",
-    image: "/images/Our UK Operations .jpg",
+    image: "/images/our-uk-operations.webp",
     country: "Both"
   },
   {
@@ -461,7 +461,7 @@ export const TEAM: TeamMember[] = [
     name: "Reginald Acheampong",
     role: "Corporate Events Director",
     bio: "Reginald brings 12 years of corporate events expertise from London and Accra, having managed galas, summits, and product launches for international brands and government bodies.",
-    image: "/images/eventmangement.jpg",
+    image: "/images/eventmangement.webp",
     country: "Both"
   },
   {
@@ -469,7 +469,7 @@ export const TEAM: TeamMember[] = [
     name: "Adwoa Sarpong",
     role: "Head of Design & Styling",
     bio: "Adwoa is the creative force behind ODREG's Royal Scaping philosophy. Trained at the London College of Fashion and in traditional Ghanaian craft, she leads all decor and styling commissions.",
-    image: "/images/nicedeco.jpg",
+    image: "/images/nicedeco.webp",
     country: "UK"
   },
   {
@@ -477,7 +477,7 @@ export const TEAM: TeamMember[] = [
     name: "Kwame Asante",
     role: "Ghana Operations & TORGAG Liaison",
     bio: "Based in Accra, Kwame coordinates all Ghana-side operations and manages ODREG's strategic partnership with TORGAG. He is a certified cultural heritage guide with expertise across all Ghanaian regions.",
-    image: "/images/TORGAG Heritage Experience 3.jpg",
+    image: "/images/torgag-heritage-experience-3.webp",
     country: "UK"
   }
 ];

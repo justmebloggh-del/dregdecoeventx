@@ -1,15 +1,26 @@
 
 import React, { useState } from 'react';
+import { useSEO, breadcrumbs } from '../seo';
 import { useParams, Link } from 'react-router-dom';
 import { PORTFOLIO } from '../constants';
 
 const PortfolioDetail: React.FC = () => {
   const { id } = useParams<{ id: string }>();
   const project = PORTFOLIO.find(p => p.id === id);
+
+  useSEO({
+    title: project ? `${project.title}, ${project.location}` : 'Project Not Found',
+    description: project ? project.description : 'This project could not be found.',
+    path: `/portfolio/${id}`,
+    image: project?.images[0],
+    noindex: !project,
+    jsonLd: project ? breadcrumbs([{ name: 'Portfolio', path: '/portfolio' }, { name: project.title, path: `/portfolio/${id}` }]) : undefined,
+  });
+
   const [currentSlide, setCurrentSlide] = useState(0);
 
   const handleImgError = (e: React.SyntheticEvent<HTMLImageElement>) => {
-    (e.target as HTMLImageElement).src = '/images/eventxdeco.jpg';
+    (e.target as HTMLImageElement).src = '/images/eventxdeco.webp';
   };
 
   if (!project) {
@@ -171,7 +182,7 @@ const PortfolioDetail: React.FC = () => {
                 <div className="mt-8 pt-8 border-t border-white/10 space-y-3">
                   <div className="flex items-center gap-3 text-xs text-white/60">
                     <span className="text-gold font-bold w-6">UK</span>
-                    <a href="tel:+447442852562" className="hover:text-gold transition-colors">+44 7442 852562</a>
+                    <a href="tel:+447442852561" className="hover:text-gold transition-colors">+44 7442 852561</a>
                   </div>
                   <div className="flex items-center gap-3 text-xs text-white/60">
                     <span className="text-gold font-bold w-6">GH</span>

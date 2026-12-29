@@ -61,7 +61,7 @@ const NewsletterPopup: React.FC = () => {
           {/* Image */}
           <div className="hidden sm:block relative h-64 sm:h-auto">
             <img
-              src="/images/halldeco.jpg"
+              src="/images/halldeco.webp"
               alt="Luxury interior"
               className="w-full h-full object-cover"
             />

@@ -1,5 +1,6 @@
 
 import React, { useState, useEffect, useRef, useCallback } from 'react';
+import { useSEO, breadcrumbs } from '../seo';
 import { Link } from 'react-router-dom';
 
 interface GalleryItem {
@@ -13,33 +14,33 @@ interface GalleryItem {
 }
 
 const GALLERY_ITEMS: GalleryItem[] = [
-  { id: 'g1',  src: '/images/The Blue & Gold Royal Union .jpg',  alt: 'Royal couple at ceremony',     category: 'Weddings',    title: 'Royal Union Ceremony',          location: 'Accra, Ghana',      span: 'tall' },
-  { id: 'g2',  src: '/images/coupledance.jpg',            alt: 'Couple first dance',                 category: 'Weddings',    title: 'The First Dance',               location: 'Accra, Ghana' },
-  { id: 'g3',  src: '/images/couplekiss.jpg',             alt: 'Wedding couple',                     category: 'Weddings',    title: 'A Perfect Moment',              location: 'Accra, Ghana' },
-  { id: 'g4',  src: '/images/International Awards Night2 .jpg', alt: 'International awards night gala', category: 'Corporate',   title: 'International Awards Gala',     location: 'Hull, UK',          span: 'wide' },
-  { id: 'g5',  src: '/images/couplekiss2.jpg',            alt: 'Wedding kiss',                       category: 'Weddings',    title: 'Sealed with a Kiss',            location: 'Accra, Ghana' },
-  { id: 'g6',  src: '/images/Traditional marriage Rites3.jpg',  alt: 'Royal throne traditional ceremony', category: 'Traditional', title: 'Royal Throne Ceremony',         location: 'Accra, Ghana',      span: 'tall' },
-  { id: 'g7',  src: '/images/halldeco.jpg',               alt: 'Decorated event hall',               category: 'Decor',       title: 'Grand Hall Transformation',     location: 'Hull, UK' },
-  { id: 'g8',  src: '/images/coupleslfie.jpg',            alt: 'Wedding couple selfie',              category: 'Weddings',    title: 'Love on the Lens',              location: 'Leeds, UK' },
-  { id: 'g9',  src: '/images/eventxdeco.jpg',             alt: 'Event decor setup',                  category: 'Decor',       title: 'ODREG Signature Setup',         location: 'Accra, Ghana',      span: 'wide' },
-  { id: 'g10', src: '/images/tabledeco.jpg',              alt: 'Luxury table decoration',            category: 'Decor',       title: 'Presidential Table Setting',    location: 'Hull, UK' },
-  { id: 'g11', src: '/images/couplewalk.jpg',             alt: 'Couple walking at wedding',          category: 'Weddings',    title: 'Together We Walk',              location: 'Leeds, UK' },
-  { id: 'g12', src: '/images/walldeco.jpg',               alt: 'Wall decoration',                    category: 'Decor',       title: 'Feature Wall Design',           location: 'Hull, UK',          span: 'tall' },
-  { id: 'g13', src: '/images/TORGAG Heritage Experience .jpg',   alt: 'TORGAG cultural heritage tour',  category: 'Heritage',    title: 'TORGAG Heritage Experience',    location: 'Ghana',             span: 'wide' },
-  { id: 'g14', src: '/images/couplewalkin.jpg',           alt: 'Couple walking in',                  category: 'Weddings',    title: 'Grand Entrance',                location: 'Accra, Ghana' },
-  { id: 'g15', src: '/images/eventdeco.jpg',              alt: 'Event decoration',                   category: 'Decor',       title: 'Gold & Ivory Styling',          location: 'Leeds, UK' },
-  { id: 'g16', src: '/images/eventmangement.jpg',         alt: 'Event management team',              category: 'Corporate',   title: 'ODREG Team in Action',          location: 'Hull, UK' },
-  { id: 'g17', src: '/images/weddinganniversary1.jpg',    alt: 'Wedding anniversary celebration',    category: 'Celebrations', title: 'Diamond Anniversary Gala',     location: 'Hull, UK',          span: 'tall' },
-  { id: 'g18', src: '/images/nicedeco.jpg',               alt: 'Luxury event decor',                 category: 'Decor',       title: 'Champagne & Gold Centrepiece',  location: 'Leeds, UK' },
-  { id: 'g19', src: '/images/Traditional Rites .jpg',      alt: 'Traditional rites ceremony',         category: 'Traditional', title: 'Sacred Traditional Rites',      location: 'Accra, Ghana' },
-  { id: 'g20', src: '/images/tabledeco3.jpg',             alt: 'Table centrepiece decor',            category: 'Decor',       title: 'Bespoke Centrepiece',           location: 'Hull, UK',          span: 'wide' },
-  { id: 'g21', src: '/images/beachdeco.jpg',              alt: 'Beach event decoration',             category: 'Decor',       title: 'Beach Ceremony Styling',        location: 'Ghana' },
-  { id: 'g22', src: '/images/walkwaydeco.jpg',            alt: 'Decorated walkway',                  category: 'Decor',       title: 'Royal Walkway Installation',    location: 'Accra, Ghana' },
-  { id: 'g23', src: '/images/TORGAG Heritage Experience 3.jpg', alt: 'ODREG Ghana heritage operations',  category: 'Heritage',    title: 'Our Ghana Operations',          location: 'Accra, Ghana' },
-  { id: 'g24', src: '/images/grassdeco.jpg',              alt: 'Outdoor grass decoration',           category: 'Decor',       title: 'Garden Grounds Styling',        location: 'Leeds, UK' },
-  { id: 'g25', src: '/images/glassimage.jpg',             alt: 'Event glass decor detail',           category: 'Decor',       title: 'Crystal Table Details',         location: 'Hull, UK' },
-  { id: 'g26', src: '/images/groundsdeco.jpg',            alt: 'Grounds decoration',                 category: 'Decor',       title: 'Outdoor Event Grounds',         location: 'Leeds, UK',         span: 'wide' },
-  { id: 'g27', src: '/images/Our UK Operations .jpg',      alt: 'ODREG UK operations team',           category: 'Heritage',    title: 'Our UK Operations',             location: 'Hull, UK' },
+  { id: 'g1',  src: '/images/the-blue-and-gold-royal-union.webp',  alt: 'Royal couple at ceremony',     category: 'Weddings',    title: 'Royal Union Ceremony',          location: 'Accra, Ghana',      span: 'tall' },
+  { id: 'g2',  src: '/images/coupledance.webp',            alt: 'Couple first dance',                 category: 'Weddings',    title: 'The First Dance',               location: 'Accra, Ghana' },
+  { id: 'g3',  src: '/images/couplekiss.webp',             alt: 'Wedding couple',                     category: 'Weddings',    title: 'A Perfect Moment',              location: 'Accra, Ghana' },
+  { id: 'g4',  src: '/images/international-awards-night2.webp', alt: 'International awards night gala', category: 'Corporate',   title: 'International Awards Gala',     location: 'Hull, UK',          span: 'wide' },
+  { id: 'g5',  src: '/images/couplekiss2.webp',            alt: 'Wedding kiss',                       category: 'Weddings',    title: 'Sealed with a Kiss',            location: 'Accra, Ghana' },
+  { id: 'g6',  src: '/images/traditional-marriage-rites3.webp',  alt: 'Royal throne traditional ceremony', category: 'Traditional', title: 'Royal Throne Ceremony',         location: 'Accra, Ghana',      span: 'tall' },
+  { id: 'g7',  src: '/images/halldeco.webp',               alt: 'Decorated event hall',               category: 'Decor',       title: 'Grand Hall Transformation',     location: 'Hull, UK' },
+  { id: 'g8',  src: '/images/coupleslfie.webp',            alt: 'Wedding couple selfie',              category: 'Weddings',    title: 'Love on the Lens',              location: 'Leeds, UK' },
+  { id: 'g9',  src: '/images/eventxdeco.webp',             alt: 'Event decor setup',                  category: 'Decor',       title: 'ODREG Signature Setup',         location: 'Accra, Ghana',      span: 'wide' },
+  { id: 'g10', src: '/images/tabledeco.webp',              alt: 'Luxury table decoration',            category: 'Decor',       title: 'Presidential Table Setting',    location: 'Hull, UK' },
+  { id: 'g11', src: '/images/couplewalk.webp',             alt: 'Couple walking at wedding',          category: 'Weddings',    title: 'Together We Walk',              location: 'Leeds, UK' },
+  { id: 'g12', src: '/images/walldeco.webp',               alt: 'Wall decoration',                    category: 'Decor',       title: 'Feature Wall Design',           location: 'Hull, UK',          span: 'tall' },
+  { id: 'g13', src: '/images/torgag-heritage-experience.webp',   alt: 'TORGAG cultural heritage tour',  category: 'Heritage',    title: 'TORGAG Heritage Experience',    location: 'Ghana',             span: 'wide' },
+  { id: 'g14', src: '/images/couplewalkin.webp',           alt: 'Couple walking in',                  category: 'Weddings',    title: 'Grand Entrance',                location: 'Accra, Ghana' },
+  { id: 'g15', src: '/images/eventdeco.webp',              alt: 'Event decoration',                   category: 'Decor',       title: 'Gold & Ivory Styling',          location: 'Leeds, UK' },
+  { id: 'g16', src: '/images/eventmangement.webp',         alt: 'Event management team',              category: 'Corporate',   title: 'ODREG Team in Action',          location: 'Hull, UK' },
+  { id: 'g17', src: '/images/weddinganniversary1.webp',    alt: 'Wedding anniversary celebration',    category: 'Celebrations', title: 'Diamond Anniversary Gala',     location: 'Hull, UK',          span: 'tall' },
+  { id: 'g18', src: '/images/nicedeco.webp',               alt: 'Luxury event decor',                 category: 'Decor',       title: 'Champagne & Gold Centrepiece',  location: 'Leeds, UK' },
+  { id: 'g19', src: '/images/traditional-rites.webp',      alt: 'Traditional rites ceremony',         category: 'Traditional', title: 'Sacred Traditional Rites',      location: 'Accra, Ghana' },
+  { id: 'g20', src: '/images/tabledeco3.webp',             alt: 'Table centrepiece decor',            category: 'Decor',       title: 'Bespoke Centrepiece',           location: 'Hull, UK',          span: 'wide' },
+  { id: 'g21', src: '/images/beachdeco.webp',              alt: 'Beach event decoration',             category: 'Decor',       title: 'Beach Ceremony Styling',        location: 'Ghana' },
+  { id: 'g22', src: '/images/walkwaydeco.webp',            alt: 'Decorated walkway',                  category: 'Decor',       title: 'Royal Walkway Installation',    location: 'Accra, Ghana' },
+  { id: 'g23', src: '/images/torgag-heritage-experience-3.webp', alt: 'ODREG Ghana heritage operations',  category: 'Heritage',    title: 'Our Ghana Operations',          location: 'Accra, Ghana' },
+  { id: 'g24', src: '/images/grassdeco.webp',              alt: 'Outdoor grass decoration',           category: 'Decor',       title: 'Garden Grounds Styling',        location: 'Leeds, UK' },
+  { id: 'g25', src: '/images/glassimage.webp',             alt: 'Event glass decor detail',           category: 'Decor',       title: 'Crystal Table Details',         location: 'Hull, UK' },
+  { id: 'g26', src: '/images/groundsdeco.webp',            alt: 'Grounds decoration',                 category: 'Decor',       title: 'Outdoor Event Grounds',         location: 'Leeds, UK',         span: 'wide' },
+  { id: 'g27', src: '/images/our-uk-operations.webp',      alt: 'ODREG UK operations team',           category: 'Heritage',    title: 'Our UK Operations',             location: 'Hull, UK' },
 ];
 
 const GALLERY_CATEGORIES = ['All', 'Weddings', 'Corporate', 'Decor', 'Traditional', 'Celebrations', 'Heritage'];
@@ -61,6 +62,14 @@ const ChevronRight = () => (
 );
 
 const GalleryPage: React.FC = () => {
+
+  useSEO({
+    title: 'Event Decor Photo Gallery',
+    description: 'Photos from ODREG weddings, corporate events, traditional ceremonies and decor installations in Ghana and the UK.',
+    path: '/gallery',
+    jsonLd: breadcrumbs([{ name: 'Gallery', path: '/gallery' }]),
+  });
+
   const [activeCategory, setActiveCategory] = useState('All');
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
   const [imageLoaded, setImageLoaded] = useState(false);
@@ -116,11 +125,11 @@ const GalleryPage: React.FC = () => {
       {/* Hero */}
       <section className="relative flex items-end overflow-hidden" style={{ background: 'var(--noir)', minHeight: '55vh' }}>
         <img
-          src="/images/Traditional marriage Rites3.jpg"
+          src="/images/traditional-marriage-rites3.webp"
           alt="ODREG Event Gallery"
           className="absolute inset-0 w-full h-full object-cover opacity-35 animate-slow-zoom"
           fetchPriority="high"
-        onError={e => { (e.target as HTMLImageElement).src = '/images/eventdeco.jpg'; }}
+        onError={e => { (e.target as HTMLImageElement).src = '/images/eventdeco.webp'; }}
           />
         <div className="absolute inset-0" style={{ background: 'linear-gradient(to top, var(--noir) 30%, transparent)' }} />
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-20 pt-40 w-full">
@@ -191,7 +200,7 @@ const GalleryPage: React.FC = () => {
                 alt={item.alt}
                 loading="lazy"
                 className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
-                onError={e => { (e.target as HTMLImageElement).src = '/images/eventdeco.jpg'; }}
+                onError={e => { (e.target as HTMLImageElement).src = '/images/eventdeco.webp'; }}
               />
               <div className="absolute inset-0 bg-gradient-to-t from-noir/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-400" />
 
@@ -345,7 +354,7 @@ const GalleryPage: React.FC = () => {
                   className="flex-shrink-0 w-12 h-12 overflow-hidden transition-all duration-200"
                   style={{ opacity: globalIdx === lightboxIndex ? 1 : 0.4, outline: globalIdx === lightboxIndex ? '2px solid var(--gold)' : 'none', outlineOffset: '2px' }}
                 >
-                  <img src={item.src} alt="" className="w-full h-full object-cover" />
+                  <img src={item.src} alt={item.alt} className="w-full h-full object-cover" />
                 </button>
               );
             })}
