@@ -289,7 +289,7 @@ const Navbar: React.FC = () => {
         href="https://wa.me/447442852561?text=Hello%20ODREG%20DECO%2C%20I%20would%20like%20to%20inquire%20about%20your%20event%20services."
         target="_blank"
         rel="noopener noreferrer"
-        className="fixed bottom-8 right-8 z-40 w-14 h-14 rounded-full flex items-center justify-center shadow-2xl wa-btn"
+        className="fixed bottom-28 right-6 z-40 w-14 h-14 rounded-full flex items-center justify-center shadow-2xl wa-btn"
         style={{ background: '#25D366' }}
         aria-label="Chat on WhatsApp"
       >

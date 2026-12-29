@@ -177,5 +177,24 @@
   <div id="root"></div>
   <noscript>ODREG Decor &amp; Eventx Services: luxury wedding decoration and event management in Hull, the UK and Ghana. Please enable JavaScript to view this site. Call +44 7442 852561 or email odregconsult@gmail.com.</noscript>
   <script type="module" src="/index.tsx"></script>
+
+  <!-- Formspree FormButton: floating contact form (docs: formspree.io/formbutton/docs) -->
+  <script src="https://formspree.io/js/formbutton-v1.min.js" defer></script>
+  <script>
+    window.formbutton=window.formbutton||function(){(formbutton.q=formbutton.q||[]).push(arguments)};
+    formbutton("create", {
+      action: "https://formspree.io/f/xnpvwwwz",
+      title: "How can we help?",
+      fields: [
+        { type: "email", label: "Email:", name: "email", required: true, placeholder: "your@email.com" },
+        { type: "textarea", label: "Message:", name: "message", placeholder: "What's on your mind?" },
+        { type: "submit" }
+      ],
+      styles: {
+        title: { backgroundColor: "#243B53" },
+        button: { backgroundColor: "#243B53" }
+      }
+    });
+  </script>
 </body>
 </html>

@@ -57,7 +57,7 @@ const BackToTopButton: React.FC = () => {
   return (
     <button
       onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-      className="fixed bottom-28 right-8 z-40 w-12 h-12 rounded-full flex items-center justify-center shadow-xl back-to-top"
+      className="fixed bottom-48 right-7 z-40 w-12 h-12 rounded-full flex items-center justify-center shadow-xl back-to-top"
       style={{ background: 'var(--noir)', border: '1px solid rgba(212,180,131,0.3)', color: 'var(--gold)' }}
       aria-label="Back to top"
     >
