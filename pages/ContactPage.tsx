@@ -6,8 +6,7 @@ import { useLocation } from 'react-router-dom';
 import { CONTACT_INFO, SERVICES, WHATSAPP_LINK, INSTAGRAM_URL, FACEBOOK_URL, TIKTOK_URL } from '../constants';
 import { getEventAdvice } from '../services/geminiService';
 import { InquiryMessage } from '../types';
-
-const GETFORM_ENDPOINT = '';
+import { sendForm, SEND_ERROR } from '../services/forms';
 
 const ContactPage: React.FC = () => {
 
@@ -62,23 +61,12 @@ const ContactPage: React.FC = () => {
       type: 'inquiry',
     };
     try {
-      const existing = JSON.parse(localStorage.getItem('odreg_messages') || '[]');
-      localStorage.setItem('odreg_messages', JSON.stringify([newInquiry, ...existing]));
-      if (GETFORM_ENDPOINT) {
-        const r = await fetch(GETFORM_ENDPOINT, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-          body: JSON.stringify({ ...formData, reference_id: inquiryId, submitted_at: newInquiry.date })
-        });
-        if (!r.ok) throw new Error('Getform error');
-      }
+      await sendForm(`Website enquiry from ${formData.name} (${inquiryId})`, { ...formData, reference_id: inquiryId, submitted_at: newInquiry.date });
       setRefId(inquiryId);
       setIsSubmitted(true);
     } catch (err) {
       console.error(err);
-      setError('Email service temporarily unavailable, but your message has been saved securely.');
-      setRefId(inquiryId);
-      setIsSubmitted(true);
+      setError(SEND_ERROR);
     } finally {
       setIsSubmitting(false);
     }

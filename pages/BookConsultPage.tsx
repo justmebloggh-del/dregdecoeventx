@@ -4,6 +4,7 @@ import { useSEO } from '../seo';
 import { pageMeta } from '../seoRoutes';
 import { Link } from 'react-router-dom';
 import { CONTACT_INFO } from '../constants';
+import { sendForm, SEND_ERROR } from '../services/forms';
 
 const useIntersection = (threshold = 0.12) => {
   const ref = useRef<HTMLDivElement>(null);
@@ -83,12 +84,13 @@ const BookConsultPage: React.FC = () => {
 
   const [submitted, setSubmitted] = useState(false);
   const [submitting, setSubmitting] = useState(false);
+  const [error, setError] = useState('');
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
     setFormData(prev => ({ ...prev, [e.target.name]: e.target.value }));
   };
 
-  const handleSubmit = (e: React.SyntheticEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: React.SyntheticEvent<HTMLFormElement>) => {
     e.preventDefault();
     setSubmitting(true);
     const id = `ODR-${Math.random().toString(36).substring(2, 11).toUpperCase()}`;
@@ -109,12 +111,16 @@ const BookConsultPage: React.FC = () => {
       status: 'new' as const,
       type: 'booking' as const,
     };
-    const existing = JSON.parse(localStorage.getItem('odreg_messages') || '[]');
-    localStorage.setItem('odreg_messages', JSON.stringify([entry, ...existing]));
-    setTimeout(() => {
-      setSubmitting(false);
+    setError('');
+    try {
+      await sendForm(`Booking request from ${entry.name} (${entry.id})`, entry);
       setSubmitted(true);
-    }, 800);
+    } catch (err) {
+      console.error(err);
+      setError(SEND_ERROR);
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   const inputClass = "w-full px-4 py-3.5 text-charcoal text-sm outline-none transition-all placeholder-slate";
@@ -279,8 +285,10 @@ const BookConsultPage: React.FC = () => {
                   >
                     {submitting ? 'Submitting...' : 'Submit Consultation Request'}
                   </button>
+                  {error && <p role="alert" className="text-sm text-center text-red-600">{error}</p>}
+
                   <p className="text-xs text-center text-warm-gray">
-                    By submitting this form you agree that ODREG may contact you regarding your enquiry. We never share your data with third parties.
+                    By submitting this form you agree that ODREG may contact you regarding your enquiry. Your details are sent to us through Formspree, our form provider. We only use them to respond to your enquiry, and never sell them.
                   </p>
                 </form>
               )}

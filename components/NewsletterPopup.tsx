@@ -1,5 +1,6 @@
 
 import React, { useState, useEffect } from 'react';
+import { sendForm, SEND_ERROR } from '../services/forms';
 
 const NewsletterPopup: React.FC = () => {
   const [visible, setVisible] = useState(false);
@@ -19,17 +20,20 @@ const NewsletterPopup: React.FC = () => {
     localStorage.setItem('odreg_newsletter_dismissed', 'true');
   };
 
-  const handleSubmit = (e: React.SyntheticEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: React.SyntheticEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (!email || !/\S+@\S+\.\S+/.test(email)) {
       setError('Please enter a valid email address.');
       return;
     }
     setError('');
-    // Store subscription
-    const subs = JSON.parse(localStorage.getItem('odreg_subscribers') || '[]');
-    subs.push({ email, date: new Date().toISOString() });
-    localStorage.setItem('odreg_subscribers', JSON.stringify(subs));
+    try {
+      await sendForm('New newsletter sign-up', { email });
+    } catch (err) {
+      console.error(err);
+      setError(SEND_ERROR);
+      return;
+    }
     setSubmitted(true);
     setTimeout(() => {
       setVisible(false);

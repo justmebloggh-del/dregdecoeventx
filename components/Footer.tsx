@@ -2,19 +2,25 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { CONTACT_INFO, INSTAGRAM_URL, FACEBOOK_URL, TIKTOK_URL, WHATSAPP_LINK } from '../constants';
+import { sendForm, SEND_ERROR } from '../services/forms';
 
 const Footer: React.FC = () => {
   const [email, setEmail] = useState('');
   const [subscribed, setSubscribed] = useState(false);
+  const [subscribeError, setSubscribeError] = useState('');
 
-  const handleSubscribe = (e: React.SyntheticEvent<HTMLFormElement>) => {
+  const handleSubscribe = async (e: React.SyntheticEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (!email) return;
-    const subs = JSON.parse(localStorage.getItem('odreg_subscribers') || '[]');
-    subs.push({ email, date: new Date().toISOString() });
-    localStorage.setItem('odreg_subscribers', JSON.stringify(subs));
-    setSubscribed(true);
-    setEmail('');
+    setSubscribeError('');
+    try {
+      await sendForm('New newsletter sign-up', { email });
+      setSubscribed(true);
+      setEmail('');
+    } catch (err) {
+      console.error(err);
+      setSubscribeError(SEND_ERROR);
+    }
   };
 
   const eventLinks = [
@@ -152,6 +158,7 @@ const Footer: React.FC = () => {
                   </button>
                 </form>
               )}
+              {subscribeError && <p role="alert" className="text-sm mt-3 text-red-300">{subscribeError}</p>}
             </div>
           </div>
         </div>
