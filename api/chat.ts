@@ -1,5 +1,5 @@
 import { GoogleGenAI } from '@google/genai';
-import { ApiRequest, ApiResponse, clientIp, parseBody } from './_http';
+import { ApiRequest, ApiResponse, clientIp, parseBody } from './_http.js';
 
 const SYSTEM = `You are the AI Eventx Consultant for ODREG DECO & EVENTX SERVICES.
 ODREG is located at 15 Manvers Street, Kingston upon Hull, UK.

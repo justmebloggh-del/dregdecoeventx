@@ -1,5 +1,5 @@
-import { ApiRequest, ApiResponse, clientIp, parseBody } from './_http';
-import { isConfigured, issueToken, passwordMatches } from './_auth';
+import { ApiRequest, ApiResponse, clientIp, parseBody } from './_http.js';
+import { isConfigured, issueToken, passwordMatches } from './_auth.js';
 
 const attempts = new Map<string, { n: number; reset: number }>();
 

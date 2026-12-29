@@ -1,5 +1,5 @@
-import { ApiRequest, ApiResponse, parseBody } from './_http';
-import { verifyToken } from './_auth';
+import { ApiRequest, ApiResponse, parseBody } from './_http.js';
+import { verifyToken } from './_auth.js';
 
 export default function handler(req: ApiRequest, res: ApiResponse) {
   if (req.method !== 'POST') return res.status(405).json({ error: 'Method not allowed' });
